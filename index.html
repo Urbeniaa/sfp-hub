@@ -19,17 +19,17 @@
   --white:#fff;
 }
 
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+* { box-sizing:border-box; margin:0; padding:0; }
 
 body {
   font-family:"Trebuchet MS",Arial,sans-serif;
   color:var(--ink);
   background:#fff8fc;
 }
+
+button,input,select,textarea { font:inherit; }
+
+button { cursor:pointer; }
 
 header {
   position:relative;
@@ -38,103 +38,40 @@ header {
   border-radius:0 0 34px 34px;
 }
 
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+.brand { display:flex; align-items:center; gap:12px; }
 
 .brand-mark {
-  width:49px;
-  height:49px;
-  border-radius:17px;
+  width:49px; height:49px; border-radius:17px;
   background:linear-gradient(145deg,#fff,#f8e6fa);
-  display:grid;
-  place-items:center;
+  display:grid; place-items:center;
   box-shadow:0 5px 13px #86649b30;
 }
 
-.brand-mark svg {
-  width:32px;
-  height:32px;
-}
+.brand-mark svg { width:32px; height:32px; }
+.brand-name { font-size:28px; font-weight:900; letter-spacing:1px; color:#70478e; }
+.brand-sub { font-size:13px; color:#725f82; margin-top:3px; }
 
-.brand-name {
-  font-size:28px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:#70478e;
-}
+main { max-width:1120px; margin:auto; padding:28px 20px 50px; }
 
-.brand-sub {
-  font-size:13px;
-  color:#725f82;
-  margin-top:3px;
-}
-
-main {
-  max-width:1120px;
-  margin:auto;
-  padding:28px 20px 50px;
-}
-
-.welcome {
-  margin:14px 0 27px;
-}
-
-.welcome h1 {
-  font-size:clamp(26px,5vw,36px);
-  color:#754a92;
-  margin-bottom:9px;
-}
-
-.welcome p {
-  color:var(--muted);
-  line-height:1.6;
-}
+.welcome { margin:14px 0 27px; }
+.welcome h1 { font-size:clamp(26px,5vw,36px); color:#754a92; margin-bottom:9px; }
+.welcome p { color:var(--muted); line-height:1.6; }
 
 .hero {
   background:linear-gradient(115deg,#f9dced,#e8ddff,#d8edff);
-  border-radius:29px;
-  padding:29px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  overflow:hidden;
+  border-radius:29px; padding:29px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:20px; overflow:hidden;
   box-shadow:0 9px 24px #a77cbd17;
 }
 
-.hero h2 {
-  font-size:25px;
-  color:#70478e;
-  margin-bottom:10px;
-}
+.hero h2 { font-size:25px; color:#70478e; margin-bottom:10px; }
+.hero p { line-height:1.7; color:#695a7a; }
+.hero-art { width:150px; min-width:110px; }
+.hero-art svg { width:100%; height:auto; }
 
-.hero p {
-  line-height:1.7;
-  color:#695a7a;
-}
-
-.hero-art {
-  width:150px;
-  min-width:110px;
-}
-
-.hero-art svg {
-  width:100%;
-  height:auto;
-}
-
-.section {
-  margin-top:38px;
-}
-
-.section-title {
-  color:#70478e;
-  font-size:23px;
-  margin-bottom:18px;
-}
+.section { margin-top:38px; }
+.section-title { color:#70478e; font-size:23px; margin-bottom:18px; }
 
 .grid {
   display:grid;
@@ -143,79 +80,55 @@ main {
 }
 
 .card {
-  background:white;
-  border:1px solid #f0e5f3;
-  border-radius:24px;
-  padding:21px;
-  min-height:205px;
+  background:white; border:1px solid #f0e5f3;
+  border-radius:24px; padding:21px; min-height:205px;
   box-shadow:0 7px 22px #86649b12;
   transition:transform .2s,box-shadow .2s;
 }
 
-.card:hover {
-  transform:translateY(-5px);
-  box-shadow:0 12px 25px #86649b20;
-}
+.card:hover { transform:translateY(-5px); box-shadow:0 12px 25px #86649b20; }
 
 .icon-box {
-  width:72px;
-  height:72px;
-  border-radius:23px;
-  display:grid;
-  place-items:center;
-  margin-bottom:17px;
+  width:72px; height:72px; border-radius:23px;
+  display:grid; place-items:center; margin-bottom:17px;
 }
 
-.icon-box svg {
-  width:58px;
-  height:58px;
-}
-
+.icon-box svg { width:58px; height:58px; }
 .pink { background:linear-gradient(145deg,#ffe5f2,#f8cce4); }
 .purple { background:linear-gradient(145deg,#eee5ff,#d9c9fa); }
 .blue { background:linear-gradient(145deg,#e1f3ff,#c5e5fa); }
 .peach { background:linear-gradient(145deg,#fff0e4,#ffdfce); }
 .mint { background:linear-gradient(145deg,#e3f7ef,#c9eadc); }
 
-.card h3 {
-  color:#70478e;
-  font-size:17px;
-  margin-bottom:8px;
-}
-
-.card p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.55;
-}
+.card h3 { color:#70478e; font-size:17px; margin-bottom:8px; }
+.card p { color:var(--muted); font-size:13px; line-height:1.55; }
 
 .status {
-  display:inline-block;
-  margin-top:14px;
-  padding:6px 11px;
-  border-radius:20px;
-  background:#f4eafa;
-  color:#855a9a;
-  font-size:11px;
-  font-weight:bold;
+  display:inline-block; margin-top:14px; padding:6px 11px;
+  border-radius:20px; background:#f4eafa;
+  color:#855a9a; font-size:11px; font-weight:bold;
 }
 
-footer {
-  text-align:center;
-  color:#9688a0;
-  padding:25px 15px 35px;
-  font-size:12px;
+footer { text-align:center; color:#9688a0; padding:25px 15px 35px; font-size:12px; }
+
+/* PULSANTI GENERALI */
+
+#logoutButton {
+  position:absolute; top:25px;
+  right:max(6%,calc((100% - 1120px)/2));
+  border:0; border-radius:14px; padding:10px 17px;
+  color:#70478e; background:#ffffffc9;
+  font-weight:bold; font-size:14px;
+  box-shadow:0 4px 12px #86649b18;
 }
+
+#logoutButton:hover { background:white; transform:translateY(-2px); }
 
 /* SCHERMATA COMING SOON */
 
 #comingSoonScreen {
-  position:fixed;
-  inset:0;
-  z-index:8000;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
+  position:fixed; inset:0; z-index:8000;
+  display:grid; place-items:center; overflow:hidden;
   padding:25px;
   background:
     radial-gradient(circle at 15% 20%,#ffffffb5 0 5px,transparent 6px),
@@ -223,493 +136,647 @@ footer {
     linear-gradient(135deg,#f9d8eb 0%,#e6d9fc 48%,#d7edff 100%);
 }
 
-#comingSoonScreen[hidden] {
-  display:none !important;
-}
+#comingSoonScreen[hidden],#examsScreen[hidden] { display:none !important; }
 
 .coming-decoration {
-  position:absolute;
-  border-radius:50%;
-  pointer-events:none;
-  filter:blur(1px);
-  opacity:.65;
+  position:absolute; border-radius:50%; pointer-events:none;
+  filter:blur(1px); opacity:.65;
   animation:floatDecoration 6s ease-in-out infinite;
 }
 
 .coming-decoration.one {
-  width:130px;
-  height:130px;
+  width:130px; height:130px;
   background:linear-gradient(145deg,#fff,#f3c9e6);
-  top:9%;
-  left:8%;
+  top:9%; left:8%;
 }
 
 .coming-decoration.two {
-  width:90px;
-  height:90px;
+  width:90px; height:90px;
   background:linear-gradient(145deg,#fff,#c9e7fa);
-  bottom:12%;
-  right:9%;
-  animation-delay:1.5s;
+  bottom:12%; right:9%; animation-delay:1.5s;
 }
 
 .coming-decoration.three {
-  width:45px;
-  height:45px;
+  width:45px; height:45px;
   background:linear-gradient(145deg,#fff,#d7c6f5);
-  top:18%;
-  right:18%;
-  animation-delay:2.5s;
+  top:18%; right:18%; animation-delay:2.5s;
 }
 
-/* DECORAZIONI APPese */
-
 .hanging-decoration {
-  position:absolute;
-  top:0;
-  z-index:2;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  pointer-events:none;
-  transform:translateY(-110vh);
+  position:absolute; top:0; z-index:2;
+  display:flex; flex-direction:column; align-items:center;
+  pointer-events:none; transform:translateY(-110vh);
   animation:hangingDrop 2s cubic-bezier(.25,.8,.25,1.15) forwards;
 }
 
-.hanging-decoration.cloud-left {
-  left:13%;
-  animation-delay:.15s;
-}
-
-.hanging-decoration.sun-right {
-  right:15%;
-  animation-delay:.55s;
-}
-
-.hanging-decoration.cloud-small {
-  left:48%;
-  animation-delay:.9s;
-}
+.hanging-decoration.cloud-left { left:13%; animation-delay:.15s; }
+.hanging-decoration.sun-right { right:15%; animation-delay:.55s; }
+.hanging-decoration.cloud-small { left:48%; animation-delay:.9s; }
 
 .hanging-string {
-  width:2px;
-  height:clamp(65px,12vh,115px);
+  width:2px; height:clamp(65px,12vh,115px);
   background:linear-gradient(to bottom,#ffffff,#b99bd1);
-  border-radius:5px;
-  box-shadow:0 0 5px #ffffffa8;
+  border-radius:5px; box-shadow:0 0 5px #ffffffa8;
 }
 
 .hanging-art {
-  width:105px;
-  height:85px;
-  overflow:visible;
+  width:105px; height:85px; overflow:visible;
   filter:drop-shadow(0 8px 7px #80609b30);
   transform-origin:top center;
   animation:ornamentBounce 2s ease-out forwards;
 }
 
-.sun-right .hanging-art {
-  width:88px;
-  height:88px;
-}
-
-.cloud-small .hanging-string {
-  height:65px;
-}
-
-.cloud-small .hanging-art {
-  width:72px;
-  height:58px;
-}
-
-/* RIQUADRO CENTRALE */
+.sun-right .hanging-art { width:88px; height:88px; }
+.cloud-small .hanging-string { height:65px; }
+.cloud-small .hanging-art { width:72px; height:58px; }
 
 .coming-card {
-  position:relative;
-  z-index:3;
-  width:min(100%,760px);
-  padding:65px 35px;
-  text-align:center;
-  border:2px solid #ffffffbd;
-  border-radius:38px;
+  position:relative; z-index:3; width:min(100%,760px);
+  padding:65px 35px; text-align:center;
+  border:2px solid #ffffffbd; border-radius:38px;
   background:linear-gradient(145deg,#ffffffd9,#fff8fce8);
-  box-shadow:
-    0 25px 65px #8866a52b,
-    inset 0 3px 8px #ffffff;
+  box-shadow:0 25px 65px #8866a52b,inset 0 3px 8px #ffffff;
   animation:cardAppear .7s cubic-bezier(.2,.8,.2,1) both;
 }
 
 .coming-small {
-  color:#9679ad;
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  margin-bottom:25px;
+  color:#9679ad; font-size:13px; font-weight:900;
+  letter-spacing:4px; text-transform:uppercase; margin-bottom:25px;
 }
 
-/* TITOLO ONDULATO */
-
 .coming-title {
-  display:flex;
-  justify-content:center;
-  align-items:baseline;
-  flex-wrap:wrap;
-  gap:0;
-  color:#9365b3;
-  font-size:clamp(43px,9vw,88px);
-  font-weight:1000;
-  letter-spacing:-3px;
-  line-height:1.35;
-  text-shadow:
-    0 2px 0 #e7c9f1,
-    0 4px 0 #d9b8e9,
-    0 6px 0 #c6a0dc,
-    0 9px 0 #b18acb,
-    0 13px 15px #80609b55;
+  display:flex; justify-content:center; align-items:baseline;
+  flex-wrap:wrap; gap:0; color:#9365b3;
+  font-size:clamp(43px,9vw,88px); font-weight:1000;
+  letter-spacing:-3px; line-height:1.35;
+  text-shadow:0 2px 0 #e7c9f1,0 4px 0 #d9b8e9,
+    0 6px 0 #c6a0dc,0 9px 0 #b18acb,0 13px 15px #80609b55;
   -webkit-text-stroke:1px #fff8ff;
 }
 
-.wave-word {
-  display:inline-flex;
-  white-space:nowrap;
-}
-
+.wave-word { display:inline-flex; white-space:nowrap; }
 .wave-letter {
   display:inline-block;
   animation:letterWave 1.8s ease-in-out infinite;
   animation-delay:calc(var(--letter-index) * .085s);
   transform-origin:center bottom;
 }
-
-.wave-space {
-  display:inline-block;
-  width:.25em;
-}
-
-/* TRE PUNTINI IN BASSO */
+.wave-space { display:inline-block; width:.25em; }
 
 .coming-dots {
-  display:inline-flex;
-  align-items:center;
-  align-self:flex-end;
-  gap:5px;
-  padding-left:5px;
-  margin-bottom:.18em;
-  line-height:1;
+  display:inline-flex; align-items:center; align-self:flex-end;
+  gap:5px; padding-left:5px; margin-bottom:.18em; line-height:1;
 }
 
 .coming-dots span {
-  display:block;
-  width:clamp(8px,1.5vw,14px);
-  height:clamp(8px,1.5vw,14px);
-  border-radius:50%;
-  background:#e9a6d0;
-  box-shadow:0 3px 5px #a77cbd55;
+  display:block; width:clamp(8px,1.5vw,14px);
+  height:clamp(8px,1.5vw,14px); border-radius:50%;
+  background:#e9a6d0; box-shadow:0 3px 5px #a77cbd55;
   animation:dotPulse 1.5s ease-in-out infinite;
 }
 
-.coming-dots span:nth-child(2) {
-  animation-delay:.2s;
-  background:#b99be3;
-}
-
-.coming-dots span:nth-child(3) {
-  animation-delay:.4s;
-  background:#9bcde9;
-}
+.coming-dots span:nth-child(2) { animation-delay:.2s; background:#b99be3; }
+.coming-dots span:nth-child(3) { animation-delay:.4s; background:#9bcde9; }
 
 .coming-divider {
-  width:85px;
-  height:5px;
-  margin:35px auto 25px;
-  border-radius:10px;
-  background:linear-gradient(90deg,#efb9dc,#c9b3ed,#b9dcf5);
+  width:85px; height:5px; margin:35px auto 25px;
+  border-radius:10px; background:linear-gradient(90deg,#efb9dc,#c9b3ed,#b9dcf5);
 }
 
 .coming-message {
-  max-width:530px;
-  margin:0 auto;
-  color:#756282;
-  font-size:clamp(16px,3vw,21px);
-  line-height:1.8;
-  font-weight:600;
+  max-width:530px; margin:0 auto; color:#756282;
+  font-size:clamp(16px,3vw,21px); line-height:1.8; font-weight:600;
 }
 
-.coming-message strong {
-  color:#895da8;
-  font-weight:900;
-}
+.coming-message strong { color:#895da8; font-weight:900; }
 
 .coming-button {
-  margin-top:35px;
-  padding:14px 28px;
-  border:0;
-  border-radius:18px;
-  color:white;
-  font-family:inherit;
-  font-size:15px;
-  font-weight:900;
-  cursor:pointer;
+  margin-top:35px; padding:14px 28px;
+  border:0; border-radius:18px; color:white;
+  font-size:15px; font-weight:900;
   background:linear-gradient(100deg,#e99ac7,#a889d2,#91c8e9);
-  box-shadow:0 8px 18px #a77cbd45;
-  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 8px 18px #a77cbd45; transition:transform .2s;
 }
 
-.coming-button:hover {
-  transform:translateY(-3px);
-  box-shadow:0 12px 23px #a77cbd55;
-}
+.coming-button:hover { transform:translateY(-3px); }
 
-.coming-button:focus-visible {
-  outline:3px solid #8054a5;
-  outline-offset:4px;
-}
+/* NUOVA SEZIONE ESAMI */
 
-/* ANIMAZIONI */
-
-@keyframes letterWave {
-  0%,100% {
-    transform:translateY(0) rotate(0);
-  }
-  25% {
-    transform:translateY(-13px) rotate(-3deg);
-  }
-  50% {
-    transform:translateY(0) rotate(0);
-  }
-  75% {
-    transform:translateY(5px) rotate(2deg);
-  }
-}
-
-@keyframes dotPulse {
-  0%,100% {
-    transform:scale(.85);
-    opacity:.7;
-  }
-  50% {
-    transform:scale(1.15);
-    opacity:1;
-  }
-}
-
-@keyframes hangingDrop {
-  0% {
-    transform:translateY(-110vh);
-  }
-  65% {
-    transform:translateY(12px);
-  }
-  78% {
-    transform:translateY(-7px);
-  }
-  90% {
-    transform:translateY(4px);
-  }
-  100% {
-    transform:translateY(0);
-  }
-}
-
-@keyframes ornamentBounce {
-  0%,60%,100% {
-    transform:rotate(0) scale(1);
-  }
-  70% {
-    transform:rotate(-7deg) scale(1.04,.94);
-  }
-  82% {
-    transform:rotate(5deg) scale(.97,1.03);
-  }
-  92% {
-    transform:rotate(-2deg) scale(1.01,.99);
-  }
-}
-
-@keyframes floatDecoration {
-  0%,100% {
-    transform:translateY(0) rotate(0);
-  }
-  50% {
-    transform:translateY(-18px) rotate(12deg);
-  }
-}
-
-@keyframes cardAppear {
-  from {
-    opacity:0;
-    transform:translateY(20px) scale(.96);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0) scale(1);
-  }
-}
-
-/* SCHERMATA DI ACCESSO */
-
-#authGate {
+#examsScreen {
   position:fixed;
   inset:0;
-  z-index:9999;
+  z-index:8500;
+  overflow-y:auto;
+  background:linear-gradient(145deg,#fff8fc,#f4efff 55%,#edf7ff);
+  padding:22px;
+}
+
+.exams-shell {
+  width:min(1120px,100%);
+  margin:0 auto;
+}
+
+.exams-topbar {
   display:flex;
   align-items:center;
-  justify-content:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.exams-back,.secondary-button {
+  border:1px solid #eadcf0;
+  background:#fff;
+  color:#79548f;
+  padding:11px 16px;
+  border-radius:14px;
+  font-weight:800;
+  box-shadow:0 4px 12px #86649b12;
+}
+
+.exams-brand {
+  color:#70478e;
+  font-size:19px;
+  font-weight:1000;
+  letter-spacing:1px;
+}
+
+.exams-heading {
+  margin:15px 0 22px;
+}
+
+.exams-heading h1 {
+  color:#70478e;
+  font-size:clamp(27px,5vw,38px);
+  margin-bottom:8px;
+}
+
+.exams-heading p {
+  color:#82758f;
+  line-height:1.6;
+}
+
+.exam-summary {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:25px;
+}
+
+.summary-card {
+  background:#fff;
+  border:1px solid #f0e5f3;
+  border-radius:21px;
+  padding:19px;
+  box-shadow:0 7px 22px #86649b10;
+}
+
+.summary-card span {
+  display:block;
+  color:#897b95;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.summary-card strong {
+  display:block;
+  color:#8054a5;
+  font-size:27px;
+}
+
+.exams-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);
+  gap:20px;
+  align-items:start;
+}
+
+.panel {
+  background:#fff;
+  border:1px solid #eee3f2;
+  border-radius:25px;
+  padding:22px;
+  box-shadow:0 8px 25px #86649b10;
+  min-width:0;
+}
+
+.panel-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:17px;
+}
+
+.panel-heading h2 {
+  color:#70478e;
+  font-size:19px;
+}
+
+.week-controls {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.week-controls button {
+  width:35px;
+  height:35px;
+  border:1px solid #eadcf0;
+  border-radius:11px;
+  background:#fbf7ff;
+  color:#8054a5;
+  font-weight:900;
+  font-size:18px;
+}
+
+.week-label {
+  color:#806b91;
+  font-size:12px;
+  font-weight:800;
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.week-grid {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:7px;
+}
+
+.week-day {
+  min-height:105px;
+  border:1px solid #eee5f2;
+  background:#fffaff;
+  border-radius:15px;
+  padding:9px 5px;
+  text-align:center;
+}
+
+.week-day.today {
+  border:2px solid #c5a5e5;
+  background:#f7f0ff;
+}
+
+.week-day.selected {
+  background:#f0e7ff;
+  border-color:#a98aca;
+}
+
+.week-day .day-name {
+  display:block;
+  color:#93849d;
+  font-size:10px;
+  font-weight:900;
+  text-transform:uppercase;
+  margin-bottom:7px;
+}
+
+.week-day .day-number {
+  display:block;
+  color:#654b7b;
+  font-size:18px;
+  font-weight:900;
+  margin-bottom:7px;
+}
+
+.day-event-dot {
+  display:block;
+  width:7px;
+  height:7px;
+  margin:3px auto 0;
+  border-radius:50%;
+  background:#e99ac7;
+}
+
+.week-day:disabled {
+  opacity:1;
+  cursor:pointer;
+}
+
+.weekly-events {
+  margin-top:17px;
+  padding-top:15px;
+  border-top:1px solid #f0e7f2;
+}
+
+.weekly-events h3 {
+  color:#79548f;
+  font-size:14px;
+  margin-bottom:11px;
+}
+
+.empty-note {
+  color:#9a8da2;
+  font-size:13px;
+  line-height:1.6;
+  padding:10px 0;
+}
+
+.exam-list {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.exam-item {
+  border:1px solid #eee5f2;
+  background:linear-gradient(120deg,#fffaff,#f8f5ff);
+  border-radius:17px;
+  padding:15px;
+}
+
+.exam-item-top {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.exam-item h3 {
+  color:#70478e;
+  font-size:15px;
+  line-height:1.4;
+}
+
+.exam-date {
+  color:#8a7a95;
+  font-size:12px;
+  margin-top:6px;
+  line-height:1.5;
+}
+
+.exam-countdown {
+  color:#9365b3;
+  background:#f0e7fa;
+  padding:7px 9px;
+  border-radius:11px;
+  font-size:11px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.exam-countdown.past {
+  color:#738d82;
+  background:#e8f5ee;
+}
+
+.exam-status {
+  display:inline-block;
+  margin-top:10px;
+  padding:5px 9px;
+  border-radius:10px;
+  font-size:10px;
+  font-weight:900;
+  background:#f5eafa;
+  color:#8054a5;
+}
+
+.exam-status.booked { background:#e6f4ed; color:#54866b; }
+.exam-status.done { background:#edf0f5; color:#6f7585; }
+
+.exam-actions {
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+
+.exam-actions button {
+  border:0;
+  border-radius:10px;
+  padding:8px 11px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.edit-exam { background:#eee7fa; color:#76549a; }
+.delete-exam { background:#fff0f3; color:#b65e7e; }
+
+.add-exam-button {
+  width:100%;
+  border:0;
+  border-radius:15px;
+  padding:14px;
+  margin-bottom:15px;
+  color:#fff;
+  font-weight:900;
+  background:linear-gradient(100deg,#e99ac7,#a889d2,#91c8e9);
+  box-shadow:0 7px 16px #a77cbd30;
+}
+
+.exam-form-wrap {
+  display:none;
+  margin-bottom:18px;
+  padding:17px;
+  border:1px solid #eadcf0;
+  border-radius:18px;
+  background:#fffaff;
+}
+
+.exam-form-wrap.open { display:block; }
+
+.exam-form-wrap h3 {
+  color:#70478e;
+  font-size:16px;
+  margin-bottom:13px;
+}
+
+.exam-form {
+  display:grid;
+  gap:11px;
+}
+
+.form-field label {
+  display:block;
+  color:#79548f;
+  font-size:12px;
+  font-weight:900;
+  margin:0 0 6px 3px;
+}
+
+.form-field input,.form-field select,.form-field textarea {
+  width:100%;
+  border:1px solid #e8dced;
+  border-radius:12px;
+  padding:12px;
+  outline:none;
+  color:#403650;
+  background:#fff;
+  font-size:14px;
+}
+
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus {
+  border-color:#ad8bc9;
+  box-shadow:0 0 0 3px #d9c9fa55;
+}
+
+.form-field textarea { resize:vertical; min-height:70px; }
+
+.form-two {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.form-buttons {
+  display:flex;
+  gap:9px;
+  margin-top:4px;
+}
+
+.save-exam {
+  flex:1;
+  border:0;
+  border-radius:12px;
+  padding:12px;
+  background:#8d68b0;
+  color:#fff;
+  font-weight:900;
+}
+
+.cancel-exam {
+  border:1px solid #eadcf0;
+  border-radius:12px;
+  padding:12px;
+  background:white;
+  color:#79548f;
+  font-weight:800;
+}
+
+.exams-message {
+  min-height:19px;
+  margin:10px 0 0;
+  color:#b65e7e;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.exams-message.success { color:#528568; }
+
+.loading-note {
+  color:#93849d;
+  font-size:13px;
+  padding:12px 0;
+}
+
+.sync-note {
+  margin-top:17px;
+  color:#9688a0;
+  font-size:11px;
+  line-height:1.6;
+  text-align:center;
+}
+
+/* LOGIN */
+
+#authGate {
+  position:fixed; inset:0; z-index:9999;
+  display:flex; align-items:center; justify-content:center;
   padding:22px;
   background:linear-gradient(145deg,#f9d8eb 0%,#e8dcff 48%,#d8efff 100%);
 }
 
-#authGate[hidden] {
-  display:none !important;
-}
+#authGate[hidden] { display:none !important; }
 
 .auth-card {
   width:min(100%,430px);
   background:rgba(255,255,255,.94);
-  border:1px solid #fff;
-  border-radius:30px;
+  border:1px solid #fff; border-radius:30px;
   padding:30px 26px;
   box-shadow:0 18px 55px #76558b25;
   text-align:center;
 }
 
 .auth-logo {
-  width:76px;
-  height:76px;
-  margin:0 auto 13px;
-  border-radius:25px;
-  display:grid;
-  place-items:center;
+  width:76px; height:76px; margin:0 auto 13px;
+  border-radius:25px; display:grid; place-items:center;
   background:linear-gradient(145deg,#f8d9ec,#d9ccfa);
   box-shadow:0 7px 18px #8c6ba52b;
 }
 
-.auth-logo svg {
-  width:53px;
-  height:53px;
-}
-
-.auth-card h1 {
-  font-size:27px;
-  color:#70478e;
-  margin-bottom:7px;
-}
-
-.auth-subtitle {
-  color:#82758f;
-  font-size:14px;
-  line-height:1.5;
-  margin-bottom:22px;
-}
-
-.auth-field {
-  text-align:left;
-  margin:13px 0;
-}
+.auth-logo svg { width:53px; height:53px; }
+.auth-card h1 { font-size:27px; color:#70478e; margin-bottom:7px; }
+.auth-subtitle { color:#82758f; font-size:14px; line-height:1.5; margin-bottom:22px; }
+.auth-field { text-align:left; margin:13px 0; }
 
 .auth-field label {
-  display:block;
-  color:#70478e;
-  font-weight:bold;
-  font-size:13px;
-  margin:0 0 7px 4px;
+  display:block; color:#70478e;
+  font-weight:bold; font-size:13px; margin:0 0 7px 4px;
 }
 
 .auth-field input {
-  width:100%;
-  padding:15px 16px;
-  border:1.5px solid #eadcf0;
-  border-radius:16px;
-  outline:none;
-  background:#fffaff;
-  color:#403650;
-  font-size:16px;
+  width:100%; padding:15px 16px;
+  border:1.5px solid #eadcf0; border-radius:16px;
+  outline:none; background:#fffaff; color:#403650; font-size:16px;
 }
 
-.auth-field input:focus {
-  border-color:#a982ca;
-  box-shadow:0 0 0 3px #d9c9fa66;
-}
+.auth-field input:focus { border-color:#a982ca; box-shadow:0 0 0 3px #d9c9fa66; }
 
 .auth-primary {
-  width:100%;
-  border:0;
-  border-radius:17px;
-  padding:15px;
-  margin-top:12px;
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
+  width:100%; border:0; border-radius:17px;
+  padding:15px; margin-top:12px; color:white;
+  font-size:16px; font-weight:bold;
   background:linear-gradient(100deg,#e77fba,#9b75d1);
   box-shadow:0 7px 17px #bb82c544;
 }
 
-.auth-primary:disabled {
-  opacity:.6;
-  cursor:wait;
-}
-
-.auth-error {
-  min-height:20px;
-  margin-top:12px;
-  color:#c34475;
-  font-size:13px;
-  line-height:1.4;
-}
-
-.auth-note {
-  font-size:11px;
-  color:#9688a0;
-  margin-top:15px;
-  line-height:1.5;
-}
-
-#logoutButton {
-  position:absolute;
-  top:25px;
-  right:max(6%,calc((100% - 1120px)/2));
-  border:0;
-  border-radius:14px;
-  padding:10px 17px;
-  color:#70478e;
-  background:#ffffffc9;
-  font-weight:bold;
-  font-size:14px;
-  cursor:pointer;
-  box-shadow:0 4px 12px #86649b18;
-  transition:background .2s,transform .2s;
-}
-
-#logoutButton:hover {
-  background:white;
-  transform:translateY(-2px);
-}
+.auth-primary:disabled { opacity:.6; cursor:wait; }
+.auth-error { min-height:20px; margin-top:12px; color:#c34475; font-size:13px; line-height:1.4; }
+.auth-note { font-size:11px; color:#9688a0; margin-top:15px; line-height:1.5; }
 
 .auth-top {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  margin-bottom:14px;
+  display:flex; justify-content:center; align-items:center;
+  gap:8px; margin-bottom:14px;
 }
 
-.auth-top h1 {
-  line-height:1.2;
-  margin-bottom:0;
+.auth-top h1 { line-height:1.2; margin-bottom:0; }
+.auth-top span { font-size:24px; line-height:1; transform:translateY(-2px); }
+
+/* ANIMAZIONI */
+
+@keyframes letterWave {
+  0%,100% { transform:translateY(0) rotate(0); }
+  25% { transform:translateY(-13px) rotate(-3deg); }
+  50% { transform:translateY(0) rotate(0); }
+  75% { transform:translateY(5px) rotate(2deg); }
 }
 
-.auth-top span {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:24px;
-  line-height:1;
-  transform:translateY(-2px);
+@keyframes dotPulse {
+  0%,100% { transform:scale(.85); opacity:.7; }
+  50% { transform:scale(1.15); opacity:1; }
+}
+
+@keyframes hangingDrop {
+  0% { transform:translateY(-110vh); }
+  65% { transform:translateY(12px); }
+  78% { transform:translateY(-7px); }
+  90% { transform:translateY(4px); }
+  100% { transform:translateY(0); }
+}
+
+@keyframes ornamentBounce {
+  0%,60%,100% { transform:rotate(0) scale(1); }
+  70% { transform:rotate(-7deg) scale(1.04,.94); }
+  82% { transform:rotate(5deg) scale(.97,1.03); }
+  92% { transform:rotate(-2deg) scale(1.01,.99); }
+}
+
+@keyframes floatDecoration {
+  0%,100% { transform:translateY(0) rotate(0); }
+  50% { transform:translateY(-18px) rotate(12deg); }
+}
+
+@keyframes cardAppear {
+  from { opacity:0; transform:translateY(20px) scale(.96); }
+  to { opacity:1; transform:translateY(0) scale(1); }
 }
 
 /* RESPONSIVE */
+
+@media(max-width:750px) {
+  .exams-layout { grid-template-columns:1fr; }
+}
 
 @media(max-width:600px) {
   header { padding:21px; }
@@ -724,62 +791,40 @@ footer {
   .auth-card { padding:27px 21px; }
   .brand { flex-wrap:wrap; }
   #logoutButton { top:20px; right:16px; padding:9px 12px; }
-
-  .coming-card {
-    padding:48px 20px;
-    border-radius:29px;
-  }
-
-  .coming-title {
-    letter-spacing:-2px;
-    font-size:clamp(37px,9vw,58px);
-  }
-
-  .coming-decoration.one {
-    width:75px;
-    height:75px;
-  }
-
-  .coming-decoration.two {
-    width:60px;
-    height:60px;
-  }
-
-  .hanging-decoration.cloud-left {
-    left:5%;
-  }
-
-  .hanging-decoration.sun-right {
-    right:5%;
-  }
-
-  .hanging-decoration.cloud-small {
-    left:47%;
-  }
-
-  .hanging-art {
-    width:75px;
-    height:65px;
-  }
+  .coming-card { padding:48px 20px; border-radius:29px; }
+  .coming-title { letter-spacing:-2px; font-size:clamp(37px,9vw,58px); }
+  .coming-decoration.one { width:75px; height:75px; }
+  .coming-decoration.two { width:60px; height:60px; }
+  .hanging-decoration.cloud-left { left:5%; }
+  .hanging-decoration.sun-right { right:5%; }
+  .hanging-decoration.cloud-small { left:47%; }
+  .hanging-art { width:75px; height:65px; }
+  #examsScreen { padding:14px; }
+  .panel { padding:16px; }
+  .exam-summary { gap:8px; }
+  .summary-card { padding:13px; }
+  .summary-card strong { font-size:22px; }
+  .week-grid { gap:4px; }
+  .week-day { min-height:88px; padding:7px 2px; border-radius:11px; }
+  .week-day .day-name { font-size:9px; }
+  .week-day .day-number { font-size:16px; }
+  .exams-topbar { align-items:flex-start; }
+  .exams-brand { font-size:16px; padding-top:9px; }
 }
 
-/* ACCESSIBILITÀ */
+@media(max-width:390px) {
+  .grid { grid-template-columns:1fr 1fr; }
+  .form-two { grid-template-columns:1fr; }
+  .exam-countdown { font-size:10px; }
+}
 
 @media(prefers-reduced-motion:reduce) {
-  .wave-letter,
-  .coming-dots span,
-  .coming-decoration,
-  .hanging-decoration,
-  .hanging-art,
-  .coming-card {
+  .wave-letter,.coming-dots span,.coming-decoration,
+  .hanging-decoration,.hanging-art,.coming-card {
     animation:none !important;
     transform:none !important;
   }
-
-  .card,
-  .coming-button {
-    transition:none;
-  }
+  .card,.coming-button { transition:none; }
 }
 </style>
 </head>
@@ -790,7 +835,6 @@ footer {
 
 <div id="authGate">
   <section class="auth-card" aria-live="polite">
-
     <div class="auth-logo">
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path d="M8 12Q17 8 24 15Q31 8 40 12V36Q31 32 24 39Q17 32 8 36Z" fill="#c8b3f0" stroke="#8054a5" stroke-width="2"/>
@@ -811,54 +855,34 @@ footer {
     </p>
 
     <form id="loginForm">
-
       <div class="auth-field">
         <label for="username">Nome utente</label>
-        <input
-          id="username"
-          name="username"
-          type="text"
-          autocomplete="username"
-          placeholder="Inserisci il tuo nome utente"
-          maxlength="30"
-          required
-        >
+        <input id="username" name="username" type="text"
+          autocomplete="username" placeholder="Inserisci il tuo nome utente"
+          maxlength="30" required>
       </div>
 
       <div class="auth-field">
         <label for="password">Password personale</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autocomplete="current-password"
-          placeholder="Inserisci la tua password"
-          required
-        >
+        <input id="password" name="password" type="password"
+          autocomplete="current-password" placeholder="Inserisci la tua password" required>
       </div>
 
-      <button class="auth-primary" id="loginButton" type="submit">
-        Accedi a SFP HUB
-      </button>
-
+      <button class="auth-primary" id="loginButton" type="submit">Accedi a SFP HUB</button>
     </form>
 
     <p class="auth-error" id="authError" role="alert"></p>
-
     <p class="auth-note">
       Accesso riservato agli utenti autorizzati.<br>
       La sessione rimane attiva su questo dispositivo finché non esci.
     </p>
-
   </section>
 </div>
 
 <!-- INTESTAZIONE -->
 
 <header>
-
   <div class="brand">
-
     <div class="brand-mark">
       <svg viewBox="0 0 48 48" fill="none">
         <path d="M8 12Q17 8 24 15Q31 8 40 12V36Q31 32 24 39Q17 32 8 36Z" fill="#c8b3f0" stroke="#8054a5" stroke-width="2"/>
@@ -872,24 +896,20 @@ footer {
       <div class="brand-name">SFP HUB</div>
       <div class="brand-sub">La nostra università, a portata di mano</div>
     </div>
-
   </div>
 
   <button id="logoutButton" type="button" hidden>Esci</button>
-
 </header>
 
-<!-- CONTENUTO PRINCIPALE -->
+<!-- HOME -->
 
-<main>
-
+<main id="homeMain">
   <section class="welcome">
     <h1 id="welcomeTitle">Benvenuto su SFP HUB!</h1>
     <p>Il tuo spazio digitale dedicato a Scienze della Formazione Primaria.</p>
   </section>
 
   <section class="hero">
-
     <div>
       <h2>La vita universitaria, più semplice!</h2>
       <p>
@@ -915,19 +935,15 @@ footer {
         <circle cx="130" cy="17" r="5" fill="#fff" opacity=".8"/>
       </svg>
     </div>
-
   </section>
 
   <section class="section">
-
     <h2 class="section-title">Esplora SFP HUB</h2>
 
     <div class="grid">
 
       <article class="card" id="scheduleCard" role="button" tabindex="0"
-        aria-label="Apri la schermata Coming Soon dell'orario lezioni"
-        style="cursor:pointer">
-
+        aria-label="Apri la schermata Coming Soon dell'orario lezioni" style="cursor:pointer">
         <div class="icon-box pink">
           <svg viewBox="0 0 64 64" fill="none">
             <rect x="10" y="13" width="44" height="43" rx="9" fill="#e99ac7"/>
@@ -946,7 +962,8 @@ footer {
         <span class="status">Coming soon</span>
       </article>
 
-      <article class="card">
+      <article class="card" id="examsCard" role="button" tabindex="0"
+        aria-label="Apri Esami e appelli" style="cursor:pointer">
         <div class="icon-box purple">
           <svg viewBox="0 0 64 64" fill="none">
             <rect x="13" y="9" width="38" height="48" rx="8" fill="#aa8cdb"/>
@@ -959,7 +976,7 @@ footer {
         </div>
         <h3>Esami e appelli</h3>
         <p>Scopri le date degli esami e tieni sotto controllo le scadenze.</p>
-        <span class="status">In preparazione</span>
+        <span class="status">Apri sezione</span>
       </article>
 
       <article class="card">
@@ -1009,22 +1026,16 @@ footer {
 
     </div>
   </section>
-
 </main>
 
-<footer>
-  SFP HUB · La nostra università, a portata di mano
-</footer>
+<footer>SFP HUB · La nostra università, a portata di mano</footer>
 
 <!-- SCHERMATA COMING SOON -->
 
 <section id="comingSoonScreen" hidden aria-labelledby="comingTitle">
-
   <div class="coming-decoration one"></div>
   <div class="coming-decoration two"></div>
   <div class="coming-decoration three"></div>
-
-  <!-- NUVOLETTA GRANDE -->
 
   <div class="hanging-decoration cloud-left" aria-hidden="true">
     <div class="hanging-string"></div>
@@ -1037,16 +1048,12 @@ footer {
       </defs>
       <path d="M25 67C12 67 7 57 11 46C14 37 23 33 32 35C34 18 48 9 63 13C76 16 83 27 82 39C99 33 112 44 110 57C109 67 101 73 89 73H25Z"
         fill="url(#cloudGradient1)" stroke="#a9cce8" stroke-width="2.5"/>
-      <path d="M35 49Q39 46 43 49M72 49Q76 46 80 49"
-        stroke="#8c79a9" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M51 59Q59 66 67 59"
-        stroke="#d58dbb" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M35 49Q39 46 43 49M72 49Q76 46 80 49" stroke="#8c79a9" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M51 59Q59 66 67 59" stroke="#d58dbb" stroke-width="2.5" stroke-linecap="round"/>
       <circle cx="28" cy="57" r="4" fill="#f3b5d5" opacity=".8"/>
       <circle cx="88" cy="57" r="4" fill="#f3b5d5" opacity=".8"/>
     </svg>
   </div>
-
-  <!-- SOLE -->
 
   <div class="hanging-decoration sun-right" aria-hidden="true">
     <div class="hanging-string"></div>
@@ -1062,37 +1069,26 @@ footer {
         <path d="M17 17L24 24M76 76L83 83M83 17L76 24M24 76L17 83"/>
       </g>
       <circle cx="50" cy="50" r="32" fill="url(#sunGradient1)" stroke="#e9b65f" stroke-width="2.5"/>
-      <path d="M36 47Q40 43 44 47M57 47Q61 43 65 47"
-        stroke="#98715e" stroke-width="3" stroke-linecap="round"/>
-      <path d="M41 61Q50 69 59 61"
-        stroke="#c77c83" stroke-width="3" stroke-linecap="round"/>
+      <path d="M36 47Q40 43 44 47M57 47Q61 43 65 47" stroke="#98715e" stroke-width="3" stroke-linecap="round"/>
+      <path d="M41 61Q50 69 59 61" stroke="#c77c83" stroke-width="3" stroke-linecap="round"/>
       <circle cx="30" cy="56" r="4" fill="#efb2ad"/>
       <circle cx="70" cy="56" r="4" fill="#efb2ad"/>
     </svg>
   </div>
-
-  <!-- NUVOLETTA PICCOLA -->
 
   <div class="hanging-decoration cloud-small" aria-hidden="true">
     <div class="hanging-string"></div>
     <svg class="hanging-art" viewBox="0 0 120 90" fill="none">
       <path d="M25 67C12 67 7 57 11 46C14 37 23 33 32 35C34 18 48 9 63 13C76 16 83 27 82 39C99 33 112 44 110 57C109 67 101 73 89 73H25Z"
         fill="#eadfff" stroke="#bca7e5" stroke-width="2.5"/>
-      <path d="M39 49Q43 46 47 49M72 49Q76 46 80 49"
-        stroke="#8c79a9" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M51 59Q59 64 67 59"
-        stroke="#d58dbb" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M39 49Q43 46 47 49M72 49Q76 46 80 49" stroke="#8c79a9" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M51 59Q59 64 67 59" stroke="#d58dbb" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
   </div>
 
-  <!-- CONTENUTO CENTRALE -->
-
   <div class="coming-card">
-
     <p class="coming-small">SFP HUB · ORARIO LEZIONI</p>
-
     <h1 class="coming-title" id="comingTitle" aria-label="Coming Soon">
-
       <span class="wave-word" aria-hidden="true">
         <span class="wave-letter" style="--letter-index:0">C</span>
         <span class="wave-letter" style="--letter-index:1">O</span>
@@ -1101,40 +1097,153 @@ footer {
         <span class="wave-letter" style="--letter-index:4">N</span>
         <span class="wave-letter" style="--letter-index:5">G</span>
       </span>
-
       <span class="wave-space" aria-hidden="true"></span>
-
       <span class="wave-word" aria-hidden="true">
         <span class="wave-letter" style="--letter-index:6">S</span>
         <span class="wave-letter" style="--letter-index:7">O</span>
         <span class="wave-letter" style="--letter-index:8">O</span>
         <span class="wave-letter" style="--letter-index:9">N</span>
       </span>
-
-      <span class="coming-dots" aria-label="in arrivo">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-
+      <span class="coming-dots" aria-label="in arrivo"><span></span><span></span><span></span></span>
     </h1>
-
     <div class="coming-divider"></div>
-
     <p class="coming-message">
       Adesso pensa a studiare per gli esami.
       <strong>Ci vediamo a marzo!</strong>
     </p>
-
-    <button class="coming-button" id="backHomeButton" type="button">
-      Torna alla home
-    </button>
-
+    <button class="coming-button" id="backHomeButton" type="button">Torna alla home</button>
   </div>
-
 </section>
 
-<!-- AUTENTICAZIONE DIRETTA FIREBASE -->
+<!-- SEZIONE ESAMI E APPELLI -->
+
+<section id="examsScreen" hidden aria-labelledby="examsTitle">
+  <div class="exams-shell">
+
+    <div class="exams-topbar">
+      <button class="exams-back" id="backFromExams" type="button">← Torna alla home</button>
+      <div class="exams-brand">SFP HUB 💗</div>
+    </div>
+
+    <div class="exams-heading">
+      <h1 id="examsTitle">Esami e appelli</h1>
+      <p>Organizza le date degli esami e tieni sempre sotto controllo le prossime scadenze.</p>
+    </div>
+
+    <div class="exam-summary">
+      <div class="summary-card">
+        <span>Esami in programma</span>
+        <strong id="totalExams">0</strong>
+      </div>
+      <div class="summary-card">
+        <span>Prossimo esame</span>
+        <strong id="nextExamDays">—</strong>
+      </div>
+      <div class="summary-card">
+        <span>Esami sostenuti</span>
+        <strong id="completedExams">0</strong>
+      </div>
+    </div>
+
+    <div class="exams-layout">
+
+      <!-- CALENDARIO SETTIMANALE -->
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Calendario</h2>
+          <div class="week-controls">
+            <button type="button" id="previousWeek" aria-label="Settimana precedente">‹</button>
+            <button type="button" id="nextWeek" aria-label="Settimana successiva">›</button>
+          </div>
+        </div>
+
+        <div class="week-label" id="weekLabel"></div>
+        <div class="week-grid" id="weekGrid"></div>
+
+        <div class="weekly-events">
+          <h3 id="selectedDayTitle">Esami della giornata</h3>
+          <div id="selectedDayEvents" class="loading-note">Caricamento calendario...</div>
+        </div>
+      </section>
+
+      <!-- GESTIONE ESAMI -->
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>I tuoi appelli</h2>
+        </div>
+
+        <button class="add-exam-button" id="showExamForm" type="button">＋ Aggiungi un esame</button>
+
+        <div class="exam-form-wrap" id="examFormWrap">
+          <h3 id="examFormTitle">Nuovo esame</h3>
+
+          <form class="exam-form" id="examForm">
+            <input type="hidden" id="examId">
+
+            <div class="form-field">
+              <label for="examSubject">Materia / Esame *</label>
+              <input id="examSubject" type="text" maxlength="90"
+                placeholder="Es. Pedagogia generale" required>
+            </div>
+
+            <div class="form-two">
+              <div class="form-field">
+                <label for="examDate">Data *</label>
+                <input id="examDate" type="date" required>
+              </div>
+              <div class="form-field">
+                <label for="examTime">Ora</label>
+                <input id="examTime" type="time">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="examLocation">Aula / Luogo</label>
+              <input id="examLocation" type="text" maxlength="100"
+                placeholder="Es. Aula 2, Dipartimento">
+            </div>
+
+            <div class="form-field">
+              <label for="examStatus">Stato dell'esame</label>
+              <select id="examStatus">
+                <option value="planned">Da prenotare</option>
+                <option value="booked">Prenotato</option>
+                <option value="done">Sostenuto</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="examNotes">Note (facoltative)</label>
+              <textarea id="examNotes" maxlength="500"
+                placeholder="Aggiungi eventuali informazioni..."></textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button class="save-exam" id="saveExamButton" type="submit">Salva esame</button>
+              <button class="cancel-exam" id="cancelExamButton" type="button">Annulla</button>
+            </div>
+
+            <p class="exams-message" id="examFormMessage" role="alert"></p>
+          </form>
+        </div>
+
+        <div id="examList" class="exam-list">
+          <p class="loading-note">Caricamento esami...</p>
+        </div>
+      </section>
+
+    </div>
+
+    <p class="sync-note" id="syncNote">
+      Gli esami saranno condivisi in tempo reale tra gli account autorizzati di SFP HUB.
+    </p>
+
+  </div>
+</section>
+
+<!-- FIREBASE AUTH + FIRESTORE -->
 
 <script type="module">
 
@@ -1149,6 +1258,19 @@ import {
   signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyACCFtRCMsm9gA4xTezMtRlDX6nIDTp56E",
   authDomain: "sfp-hub.firebaseapp.com",
@@ -1158,7 +1280,7 @@ const firebaseConfig = {
   appId: "1:1014630959289:web:7ef7bf297f135568f23368"
 };
 
-// I TRE ACCOUNT AUTORIZZATI
+// ACCOUNT AUTORIZZATI
 
 const USERS = {
   mattia: {
@@ -1167,14 +1289,12 @@ const USERS = {
     name: "Mattia",
     greeting: "Benvenuto, Mattia!"
   },
-
   serena: {
     email: "serena.continelli@sfp-hub.firebaseapp.com",
     uid: "JYqBWsZuONSpip1u7O6egWDXPBH3",
     name: "Serena",
     greeting: "Benvenuta, Serena!"
   },
-
   giada: {
     email: "giada.deluca@sfp-hub.firebaseapp.com",
     uid: "6VEZMuVidbMoLUb5rvTvqVEcjg93",
@@ -1183,51 +1303,169 @@ const USERS = {
   }
 };
 
-// INIZIALIZZAZIONE FIREBASE
+// INIZIALIZZAZIONE
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
-// ELEMENTI HTML
+// ELEMENTI LOGIN
 
 const gate = document.getElementById("authGate");
 const loginForm = document.getElementById("loginForm");
-
 const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
-
 const loginButton = document.getElementById("loginButton");
 const authError = document.getElementById("authError");
 const authSubtitle = document.getElementById("authSubtitle");
-
 const logoutButton = document.getElementById("logoutButton");
 const welcomeTitle = document.getElementById("welcomeTitle");
 
-// ELEMENTI COMING SOON
+// ELEMENTI SCHERMATE
 
 const scheduleCard = document.getElementById("scheduleCard");
+const examsCard = document.getElementById("examsCard");
 const comingSoonScreen = document.getElementById("comingSoonScreen");
 const backHomeButton = document.getElementById("backHomeButton");
+const examsScreen = document.getElementById("examsScreen");
+const backFromExams = document.getElementById("backFromExams");
 
-// APERTURA COMING SOON
+// ELEMENTI ESAMI
+
+const examForm = document.getElementById("examForm");
+const examFormWrap = document.getElementById("examFormWrap");
+const examFormTitle = document.getElementById("examFormTitle");
+const examFormMessage = document.getElementById("examFormMessage");
+const showExamFormButton = document.getElementById("showExamForm");
+const cancelExamButton = document.getElementById("cancelExamButton");
+const saveExamButton = document.getElementById("saveExamButton");
+const examList = document.getElementById("examList");
+const weekGrid = document.getElementById("weekGrid");
+const weekLabel = document.getElementById("weekLabel");
+const selectedDayEvents = document.getElementById("selectedDayEvents");
+const selectedDayTitle = document.getElementById("selectedDayTitle");
+const totalExams = document.getElementById("totalExams");
+const nextExamDays = document.getElementById("nextExamDays");
+const completedExams = document.getElementById("completedExams");
+const syncNote = document.getElementById("syncNote");
+
+// CAMPI FORM
+
+const examIdInput = document.getElementById("examId");
+const examSubjectInput = document.getElementById("examSubject");
+const examDateInput = document.getElementById("examDate");
+const examTimeInput = document.getElementById("examTime");
+const examLocationInput = document.getElementById("examLocation");
+const examStatusInput = document.getElementById("examStatus");
+const examNotesInput = document.getElementById("examNotes");
+
+// STATO APPLICAZIONE
+
+let currentUser = null;
+let exams = [];
+let unsubscribeExams = null;
+let selectedDate = new Date();
+let weekStart = getMonday(new Date());
+let savingExam = false;
+
+// FUNZIONI DATE
+
+function dateToLocalISO(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function parseLocalDate(value) {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function getMonday(date) {
+  const result = new Date(date);
+  result.setHours(0,0,0,0);
+  const day = (result.getDay() + 6) % 7;
+  result.setDate(result.getDate() - day);
+  return result;
+}
+
+function addDays(date, amount) {
+  const result = new Date(date);
+  result.setDate(result.getDate() + amount);
+  return result;
+}
+
+function formatDate(value) {
+  if (!value) return "";
+  return parseLocalDate(value).toLocaleDateString("it-IT", {
+    weekday:"long",
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
+}
+
+function daysUntil(value) {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const target = parseLocalDate(value);
+  target.setHours(0,0,0,0);
+  return Math.round((target - today) / 86400000);
+}
+
+function formatWeekRange(start) {
+  const end = addDays(start, 6);
+  const options = { day:"numeric", month:"long" };
+  return `${start.toLocaleDateString("it-IT", options)} – ${end.toLocaleDateString("it-IT", options)} ${end.getFullYear()}`;
+}
+
+// MESSAGGI
+
+function showError(message) {
+  authError.textContent = message || "";
+}
+
+function setLoading(loading) {
+  loginButton.disabled = loading;
+  loginButton.textContent = loading ? "Accesso in corso..." : "Accedi a SFP HUB";
+}
+
+function setExamMessage(message, success = false) {
+  examFormMessage.textContent = message;
+  examFormMessage.classList.toggle("success", success);
+}
+
+// APERTURA E CHIUSURA SCHERMATE
 
 function openComingSoon() {
+  examsScreen.hidden = true;
   comingSoonScreen.hidden = false;
   document.body.style.overflow = "hidden";
 }
-
-// RITORNO ALLA HOME
 
 function closeComingSoon() {
   comingSoonScreen.hidden = true;
   document.body.style.overflow = "";
 }
 
-// CLIC SULLA SCHEDA ORARIO
+function openExams() {
+  closeComingSoon();
+  examsScreen.hidden = false;
+  document.body.style.overflow = "hidden";
+  selectedDate = new Date();
+  weekStart = getMonday(new Date());
+  renderCalendar();
+  renderExams();
+}
+
+function closeExams() {
+  examsScreen.hidden = true;
+  document.body.style.overflow = "";
+  resetExamForm();
+}
 
 scheduleCard.addEventListener("click", openComingSoon);
-
-// SUPPORTO TASTIERA
 
 scheduleCard.addEventListener("keydown", (event) => {
   if (event.key === "Enter" || event.key === " ") {
@@ -1236,76 +1474,57 @@ scheduleCard.addEventListener("keydown", (event) => {
   }
 });
 
-// PULSANTE TORNA ALLA HOME
-
 backHomeButton.addEventListener("click", closeComingSoon);
+examsCard.addEventListener("click", openExams);
 
-// TASTO ESCAPE
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !comingSoonScreen.hidden) {
-    closeComingSoon();
+examsCard.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openExams();
   }
 });
 
-// MESSAGGI DI ERRORE
+backFromExams.addEventListener("click", closeExams);
 
-function showError(message) {
-  authError.textContent = message || "";
-}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    if (!comingSoonScreen.hidden) closeComingSoon();
+    if (!examsScreen.hidden) closeExams();
+  }
+});
 
-// STATO DEL PULSANTE
-
-function setLoading(loading) {
-  loginButton.disabled = loading;
-
-  loginButton.textContent = loading
-    ? "Accesso in corso..."
-    : "Accedi a SFP HUB";
-}
-
-// ERRORI FIREBASE
+// ERRORI FIREBASE AUTH
 
 function getFriendlyError(error) {
-
   switch (error.code) {
-
     case "auth/invalid-credential":
     case "auth/wrong-password":
     case "auth/user-not-found":
       return "Nome utente o password non corretti.";
-
     case "auth/too-many-requests":
       return "Troppi tentativi. Riprova più tardi.";
-
     case "auth/network-request-failed":
       return "Connessione non riuscita. Controlla Internet e riprova.";
-
     case "auth/invalid-api-key":
-      return "La configurazione Firebase non è valida. Controlliamo le impostazioni del progetto.";
-
+      return "La configurazione Firebase non è valida.";
     case "auth/operation-not-allowed":
       return "L'accesso tramite email e password non è abilitato in Firebase.";
-
     case "auth/user-disabled":
       return "Questo account è stato disabilitato.";
-
     default:
       console.error("Errore Firebase:", error);
       return "Non è stato possibile accedere. Riprova.";
   }
 }
 
-// ACCESSO CON NOME UTENTE E PASSWORD
+// LOGIN
 
 loginForm.addEventListener("submit", async (event) => {
-
   event.preventDefault();
   showError("");
 
   const username = usernameInput.value.trim().toLowerCase();
   const password = passwordInput.value;
-
   const profile = USERS[username];
 
   if (!profile) {
@@ -1321,7 +1540,6 @@ loginForm.addEventListener("submit", async (event) => {
   setLoading(true);
 
   try {
-
     await setPersistence(auth, browserLocalPersistence);
 
     const credential = await signInWithEmailAndPassword(
@@ -1331,70 +1549,410 @@ loginForm.addEventListener("submit", async (event) => {
     );
 
     if (credential.user.uid !== profile.uid) {
-
       await signOut(auth);
-
       throw new Error("L'account non corrisponde al nome utente inserito.");
     }
 
     passwordInput.value = "";
 
   } catch (error) {
-
     console.error("Errore durante l'accesso:", error);
 
-    if (error.code) {
-      showError(getFriendlyError(error));
-    } else {
-      showError(error.message || "Accesso non riuscito. Riprova.");
-    }
+    if (error.code) showError(getFriendlyError(error));
+    else showError(error.message || "Accesso non riuscito. Riprova.");
 
     passwordInput.value = "";
-
   } finally {
-
     setLoading(false);
-
   }
-
 });
 
-// USCITA DALL'ACCOUNT
+// LOGOUT
 
 logoutButton.addEventListener("click", async () => {
-
   logoutButton.disabled = true;
   showError("");
 
   try {
-
     await signOut(auth);
-
     closeComingSoon();
-
+    closeExams();
     usernameInput.value = "";
     passwordInput.value = "";
-
   } catch (error) {
-
     console.error("Errore durante l'uscita:", error);
     showError("Non è stato possibile uscire. Riprova.");
-
   } finally {
-
     logoutButton.disabled = false;
-
   }
-
 });
 
-// CONTROLLO AUTOMATICO DELLA SESSIONE
+// FIRESTORE: ASCOLTO IN TEMPO REALE
+
+function stopExamListener() {
+  if (unsubscribeExams) {
+    unsubscribeExams();
+    unsubscribeExams = null;
+  }
+}
+
+function startExamListener() {
+  stopExamListener();
+
+  examList.innerHTML = '<p class="loading-note">Caricamento esami...</p>';
+  syncNote.textContent = "Connessione al calendario condiviso in corso...";
+
+  const examsQuery = query(
+    collection(db, "esami"),
+    orderBy("date", "asc")
+  );
+
+  unsubscribeExams = onSnapshot(examsQuery, (snapshot) => {
+    exams = snapshot.docs.map(item => ({
+      id:item.id,
+      ...item.data()
+    }));
+
+    renderExams();
+    renderCalendar();
+
+    syncNote.textContent =
+      "Calendario sincronizzato: le modifiche sono condivise tra gli account autorizzati.";
+  }, (error) => {
+    console.error("Errore nel caricamento degli esami:", error);
+
+    examList.innerHTML =
+      '<p class="empty-note">Non è stato possibile caricare gli esami. Controlla la connessione a Firebase e le regole di Firestore.</p>';
+
+    selectedDayEvents.textContent =
+      "Calendario non disponibile al momento.";
+
+    syncNote.textContent =
+      "Errore di collegamento al database. Verifica la configurazione Firestore.";
+  });
+}
+
+// RENDER CONTATORI E LISTA
+
+function renderExams() {
+  const sorted = [...exams].sort((a,b) => {
+    const dateCompare = (a.date || "").localeCompare(b.date || "");
+    if (dateCompare !== 0) return dateCompare;
+    return (a.time || "").localeCompare(b.time || "");
+  });
+
+  const upcoming = sorted.filter(item =>
+    item.status !== "done" && daysUntil(item.date) >= 0
+  );
+
+  const completed = sorted.filter(item => item.status === "done");
+
+  totalExams.textContent = upcoming.length;
+  completedExams.textContent = completed.length;
+
+  if (upcoming.length) {
+    const days = daysUntil(upcoming[0].date);
+    nextExamDays.textContent = days === 0 ? "Oggi" : `${days} gg`;
+  } else {
+    nextExamDays.textContent = "—";
+  }
+
+  if (!sorted.length) {
+    examList.innerHTML =
+      '<p class="empty-note">Non ci sono ancora esami inseriti. Usa il pulsante qui sopra per aggiungere il primo appello.</p>';
+    return;
+  }
+
+  examList.innerHTML = sorted.map(item => {
+    const days = daysUntil(item.date);
+    let countdownText = "";
+    let countdownClass = "";
+
+    if (item.status === "done") {
+      countdownText = "Completato";
+      countdownClass = "past";
+    } else if (days === 0) {
+      countdownText = "Oggi";
+    } else if (days === 1) {
+      countdownText = "Domani";
+    } else if (days < 0) {
+      countdownText = "Passato";
+      countdownClass = "past";
+    } else {
+      countdownText = `Tra ${days} giorni`;
+    }
+
+    const statusLabels = {
+      planned:"Da prenotare",
+      booked:"Prenotato",
+      done:"Sostenuto"
+    };
+
+    const statusLabel = statusLabels[item.status] || "Da prenotare";
+    const statusClass = item.status === "booked" ? "booked" :
+      item.status === "done" ? "done" : "";
+
+    const details = [
+      formatDate(item.date),
+      item.time ? `ore ${escapeHTML(item.time)}` : "",
+      item.location ? escapeHTML(item.location) : ""
+    ].filter(Boolean).join(" · ");
+
+    return `
+      <article class="exam-item">
+        <div class="exam-item-top">
+          <div>
+            <h3>${escapeHTML(item.subject || "Esame senza titolo")}</h3>
+            <p class="exam-date">${details}</p>
+          </div>
+          <span class="exam-countdown ${countdownClass}">${countdownText}</span>
+        </div>
+        <span class="exam-status ${statusClass}">${statusLabel}</span>
+        ${item.notes ? `<p class="exam-date">${escapeHTML(item.notes)}</p>` : ""}
+        <div class="exam-actions">
+          <button class="edit-exam" type="button" data-edit="${item.id}">Modifica</button>
+          <button class="delete-exam" type="button" data-delete="${item.id}">Elimina</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  examList.querySelectorAll("[data-edit]").forEach(button => {
+    button.addEventListener("click", () => editExam(button.dataset.edit));
+  });
+
+  examList.querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", () => removeExam(button.dataset.delete));
+  });
+}
+
+// PROTEZIONE CONTENUTO HTML
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[character]);
+}
+
+// CALENDARIO SETTIMANALE
+
+function renderCalendar() {
+  weekLabel.textContent = formatWeekRange(weekStart);
+  weekGrid.innerHTML = "";
+
+  const todayISO = dateToLocalISO(new Date());
+  const selectedISO = dateToLocalISO(selectedDate);
+
+  const dayNames = ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"];
+
+  for (let index = 0; index < 7; index++) {
+    const date = addDays(weekStart, index);
+    const iso = dateToLocalISO(date);
+    const dayExams = exams.filter(item => item.date === iso);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "week-day";
+
+    if (iso === todayISO) button.classList.add("today");
+    if (iso === selectedISO) button.classList.add("selected");
+
+    button.innerHTML = `
+      <span class="day-name">${dayNames[index]}</span>
+      <span class="day-number">${date.getDate()}</span>
+      ${dayExams.map(() => '<span class="day-event-dot"></span>').join("")}
+    `;
+
+    button.addEventListener("click", () => {
+      selectedDate = date;
+      renderCalendar();
+    });
+
+    weekGrid.appendChild(button);
+  }
+
+  renderSelectedDay();
+}
+
+function renderSelectedDay() {
+  const iso = dateToLocalISO(selectedDate);
+
+  selectedDayTitle.textContent =
+    selectedDate.toLocaleDateString("it-IT", {
+      weekday:"long",
+      day:"numeric",
+      month:"long"
+    });
+
+  const dayExams = exams.filter(item => item.date === iso);
+
+  if (!dayExams.length) {
+    selectedDayEvents.innerHTML =
+      '<p class="empty-note">Nessun esame previsto per questa giornata.</p>';
+    return;
+  }
+
+  selectedDayEvents.innerHTML = dayExams.map(item => `
+    <article class="exam-item">
+      <h3>${escapeHTML(item.subject)}</h3>
+      <p class="exam-date">
+        ${item.time ? `Ore ${escapeHTML(item.time)}` : "Orario non indicato"}
+        ${item.location ? ` · ${escapeHTML(item.location)}` : ""}
+      </p>
+    </article>
+  `).join("");
+}
+
+document.getElementById("previousWeek").addEventListener("click", () => {
+  weekStart = addDays(weekStart, -7);
+  selectedDate = new Date(weekStart);
+  renderCalendar();
+});
+
+document.getElementById("nextWeek").addEventListener("click", () => {
+  weekStart = addDays(weekStart, 7);
+  selectedDate = new Date(weekStart);
+  renderCalendar();
+});
+
+// FORM: APERTURA E RESET
+
+function openExamForm() {
+  examFormWrap.classList.add("open");
+  examFormTitle.textContent = "Nuovo esame";
+  examIdInput.value = "";
+  setExamMessage("");
+  examSubjectInput.focus();
+}
+
+function resetExamForm() {
+  examForm.reset();
+  examIdInput.value = "";
+  examFormWrap.classList.remove("open");
+  examFormTitle.textContent = "Nuovo esame";
+  setExamMessage("");
+  saveExamButton.disabled = false;
+  saveExamButton.textContent = "Salva esame";
+}
+
+showExamFormButton.addEventListener("click", openExamForm);
+cancelExamButton.addEventListener("click", resetExamForm);
+
+// MODIFICA ESAME
+
+function editExam(id) {
+  const item = exams.find(exam => exam.id === id);
+  if (!item) return;
+
+  examFormWrap.classList.add("open");
+  examFormTitle.textContent = "Modifica esame";
+
+  examIdInput.value = item.id;
+  examSubjectInput.value = item.subject || "";
+  examDateInput.value = item.date || "";
+  examTimeInput.value = item.time || "";
+  examLocationInput.value = item.location || "";
+  examStatusInput.value = item.status || "planned";
+  examNotesInput.value = item.notes || "";
+
+  setExamMessage("");
+  examSubjectInput.focus();
+
+  document.querySelector(".exams-layout").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+// SALVATAGGIO ESAME
+
+examForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!currentUser || savingExam) return;
+
+  const subject = examSubjectInput.value.trim();
+  const date = examDateInput.value;
+
+  if (!subject || !date) {
+    setExamMessage("Inserisci almeno la materia e la data dell'esame.");
+    return;
+  }
+
+  const examData = {
+    subject,
+    date,
+    time:examTimeInput.value || "",
+    location:examLocationInput.value.trim(),
+    status:examStatusInput.value,
+    notes:examNotesInput.value.trim(),
+    updatedAt:serverTimestamp(),
+    updatedBy:currentUser.uid
+  };
+
+  savingExam = true;
+  saveExamButton.disabled = true;
+  saveExamButton.textContent = "Salvataggio...";
+
+  try {
+    const existingId = examIdInput.value;
+
+    if (existingId) {
+      await updateDoc(doc(db, "esami", existingId), examData);
+      setExamMessage("Esame aggiornato correttamente!", true);
+    } else {
+      examData.createdAt = serverTimestamp();
+      examData.createdBy = currentUser.uid;
+
+      await addDoc(collection(db, "esami"), examData);
+      setExamMessage("Esame aggiunto correttamente!", true);
+    }
+
+    resetExamForm();
+
+  } catch (error) {
+    console.error("Errore salvataggio esame:", error);
+    setExamMessage("Non è stato possibile salvare. Controlla le regole Firestore e riprova.");
+  } finally {
+    savingExam = false;
+    saveExamButton.disabled = false;
+    saveExamButton.textContent = "Salva esame";
+  }
+});
+
+// ELIMINAZIONE ESAME
+
+async function removeExam(id) {
+  const item = exams.find(exam => exam.id === id);
+  if (!item) return;
+
+  const confirmed = confirm(
+    `Vuoi eliminare l'appello "${item.subject}"? L'eliminazione sarà visibile anche agli altri utenti.`
+  );
+
+  if (!confirmed) return;
+
+  try {
+    await deleteDoc(doc(db, "esami", id));
+  } catch (error) {
+    console.error("Errore eliminazione esame:", error);
+    alert("Non è stato possibile eliminare l'esame. Controlla le regole Firestore.");
+  }
+}
+
+// CONTROLLO SESSIONE UTENTE
 
 onAuthStateChanged(auth, async (user) => {
+  currentUser = null;
+  stopExamListener();
 
   if (!user) {
-
     closeComingSoon();
+    closeExams();
 
     gate.hidden = false;
     logoutButton.hidden = true;
@@ -1403,28 +1961,26 @@ onAuthStateChanged(auth, async (user) => {
       "Il vostro spazio universitario condiviso.<br>Accedi con il tuo nome utente e password personale.";
 
     welcomeTitle.textContent = "Benvenuto su SFP HUB!";
+    examList.innerHTML = '<p class="loading-note">Accedi per visualizzare gli esami.</p>';
 
     return;
   }
 
-  const profile = Object.values(USERS).find(
-    item => item.uid === user.uid
-  );
+  const profile = Object.values(USERS).find(item => item.uid === user.uid);
 
   if (!profile) {
-
     await signOut(auth);
     return;
-
   }
+
+  currentUser = profile;
 
   gate.hidden = true;
   logoutButton.hidden = false;
-
   welcomeTitle.textContent = profile.greeting;
 
   showError("");
-
+  startExamListener();
 });
 
 </script>
