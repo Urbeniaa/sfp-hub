@@ -409,7 +409,7 @@ footer {
 
     <p class="auth-subtitle" id="authSubtitle">
       Il vostro spazio universitario condiviso.<br>
-      Accedi con il tuo nome utente e PIN personale.
+      Accedi con il tuo nome utente e password personale.
     </p>
 
     <form id="loginForm">
@@ -428,17 +428,13 @@ footer {
       </div>
 
       <div class="auth-field">
-        <label for="pin">PIN personale di 6 cifre</label>
+        <label for="password">Password personale</label>
         <input
-          id="pin"
-          name="pin"
+          id="password"
+          name="password"
           type="password"
-          inputmode="numeric"
-          pattern="[0-9]{6}"
-          maxlength="6"
-          minlength="6"
           autocomplete="current-password"
-          placeholder="••••••"
+          placeholder="Inserisci la tua password"
           required
         >
       </div>
@@ -619,7 +615,7 @@ footer {
   SFP HUB · La nostra università, a portata di mano
 </footer>
 
-<!-- AUTENTICAZIONE FIREBASE E CLOUDFLARE -->
+<!-- AUTENTICAZIONE DIRETTA FIREBASE -->
 
 <script type="module">
 
@@ -629,7 +625,7 @@ import {
   getAuth,
   setPersistence,
   browserLocalPersistence,
-  signInWithCustomToken,
+  signInWithEmailAndPassword,
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -643,18 +639,23 @@ const firebaseConfig = {
   appId: "1:1014630959289:web:7ef7bf297f135568f23368"
 };
 
-const WORKER_URL = "https://sfphub-auth.murbano2305.workers.dev/";
+// I tre account autorizzati
 
 const USERS = {
   mattia: {
+    email: "mattia.urbano@sfp-hub.firebaseapp.com",
     uid: "4dc1fgWMZDRcuzE3dWU1YIxg6Qa2",
     name: "Mattia"
   },
+
   serena: {
+    email: "serena.continelli@sfp-hub.firebaseapp.com",
     uid: "JYqBWsZuONSpip1u7O6egWDXPBH3",
     name: "Serena"
   },
+
   giada: {
+    email: "giada.deluca@sfp-hub.firebaseapp.com",
     uid: "6VEZMuVidbMoLUb5rvTvqVEcjg93",
     name: "Giada"
   }
@@ -665,15 +666,18 @@ const USERS = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// Collegamenti agli elementi HTML
+// Elementi HTML
 
 const gate = document.getElementById("authGate");
 const loginForm = document.getElementById("loginForm");
+
 const usernameInput = document.getElementById("username");
-const pinInput = document.getElementById("pin");
+const passwordInput = document.getElementById("password");
+
 const loginButton = document.getElementById("loginButton");
 const authError = document.getElementById("authError");
 const authSubtitle = document.getElementById("authSubtitle");
+
 const logoutButton = document.getElementById("logoutButton");
 const welcomeTitle = document.getElementById("welcomeTitle");
 
@@ -687,12 +691,45 @@ function showError(message) {
 
 function setLoading(loading) {
   loginButton.disabled = loading;
+
   loginButton.textContent = loading
     ? "Accesso in corso..."
     : "Accedi a SFP HUB";
 }
 
-// Accesso
+// Messaggi di errore Firebase
+
+function getFriendlyError(error) {
+
+  switch (error.code) {
+
+    case "auth/invalid-credential":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+      return "Nome utente o password non corretti.";
+
+    case "auth/too-many-requests":
+      return "Troppi tentativi. Riprova più tardi.";
+
+    case "auth/network-request-failed":
+      return "Connessione non riuscita. Controlla Internet e riprova.";
+
+    case "auth/invalid-api-key":
+      return "La configurazione Firebase non è valida. Controlliamo le impostazioni del progetto.";
+
+    case "auth/operation-not-allowed":
+      return "L'accesso tramite email e password non è abilitato in Firebase.";
+
+    case "auth/user-disabled":
+      return "Questo account è stato disabilitato.";
+
+    default:
+      console.error("Errore Firebase:", error);
+      return "Non è stato possibile accedere. Riprova.";
+  }
+}
+
+// Accesso con nome utente e password Firebase
 
 loginForm.addEventListener("submit", async (event) => {
 
@@ -700,19 +737,21 @@ loginForm.addEventListener("submit", async (event) => {
   showError("");
 
   const username = usernameInput.value.trim().toLowerCase();
-  const pin = pinInput.value;
+  const password = passwordInput.value;
 
-  // Controllo nome utente
+  // Verifica nome utente
 
-  if (!USERS[username]) {
-    showError("Nome utente o PIN non corretti.");
+  const profile = USERS[username];
+
+  if (!profile) {
+    showError("Nome utente o password non corretti.");
     return;
   }
 
-  // Controllo PIN di 6 cifre
+  // Verifica password inserita
 
-  if (!/^[0-9]{6}$/.test(pin)) {
-    showError("Il PIN deve contenere esattamente 6 cifre.");
+  if (!password) {
+    showError("Inserisci la tua password.");
     return;
   }
 
@@ -720,73 +759,42 @@ loginForm.addEventListener("submit", async (event) => {
 
   try {
 
-    // Memorizza la sessione sul dispositivo
+    // Mantiene la sessione sul dispositivo
 
     await setPersistence(auth, browserLocalPersistence);
 
-    // Richiesta di autenticazione a Cloudflare
+    // Accesso diretto a Firebase Authentication
 
-    const response = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        username,
-        pin
-      })
-    });
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      profile.email,
+      password
+    );
 
-    let data;
+    // Verifica che l'account corrisponda al nome utente
 
-    try {
-      data = await response.json();
-    } catch {
-      throw new Error("Risposta del server non valida. Riprova.");
+    if (credential.user.uid !== profile.uid) {
+
+      await signOut(auth);
+
+      throw new Error("L'account non corrisponde al nome utente inserito.");
     }
 
-    // Controllo risposta del Worker
+    // Svuota il campo password
 
-    if (!response.ok || !data.success || !data.customToken) {
-
-      if (response.status === 429) {
-        throw new Error("Troppi tentativi. Riprova più tardi.");
-      }
-
-      if (response.status === 401) {
-        throw new Error("Nome utente o PIN non corretti.");
-      }
-
-      throw new Error(
-        data.error || "Non è stato possibile effettuare l'accesso."
-      );
-    }
-
-    // Verifica identità dell'account
-
-    if (data.uid !== USERS[username].uid) {
-      throw new Error("Verifica dell'account non riuscita.");
-    }
-
-    // Accesso Firebase con token personalizzato
-
-    await signInWithCustomToken(auth, data.customToken);
-
-    // Cancella il PIN dal campo
-
-    pinInput.value = "";
+    passwordInput.value = "";
 
   } catch (error) {
 
-    console.error("Errore di accesso:", error);
+    console.error("Errore durante l'accesso:", error);
 
-    if (error instanceof TypeError) {
-      showError("Connessione non riuscita. Controlla la connessione e riprova.");
+    if (error.code) {
+      showError(getFriendlyError(error));
     } else {
       showError(error.message || "Accesso non riuscito. Riprova.");
     }
 
-    pinInput.value = "";
+    passwordInput.value = "";
 
   } finally {
 
@@ -801,10 +809,14 @@ loginForm.addEventListener("submit", async (event) => {
 logoutButton.addEventListener("click", async () => {
 
   logoutButton.disabled = true;
+  showError("");
 
   try {
 
     await signOut(auth);
+
+    usernameInput.value = "";
+    passwordInput.value = "";
 
   } catch (error) {
 
@@ -829,27 +841,29 @@ onAuthStateChanged(auth, async (user) => {
     logoutButton.hidden = true;
 
     authSubtitle.innerHTML =
-      "Il vostro spazio universitario condiviso.<br>Accedi con il tuo nome utente e PIN personale.";
+      "Il vostro spazio universitario condiviso.<br>Accedi con il tuo nome utente e password personale.";
 
     welcomeTitle.textContent = "Benvenuto su SFP HUB!";
 
     return;
   }
 
-  // Individua il profilo corrispondente all'account
+  // Individua il profilo tramite UID Firebase
 
   const profile = Object.values(USERS).find(
     item => item.uid === user.uid
   );
 
-  // Se l'account non è autorizzato, termina la sessione
+  // Blocca eventuali account non autorizzati
 
   if (!profile) {
+
     await signOut(auth);
     return;
+
   }
 
-  // Mostra il sito
+  // Mostra il sito all'utente autorizzato
 
   gate.hidden = true;
   logoutButton.hidden = false;
