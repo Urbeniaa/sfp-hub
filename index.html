@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -10,357 +9,80 @@
 
 <style>
 :root {
-  --purple:#8054a5;
-  --pink:#efb9dc;
-  --blue:#b9dcf5;
-  --lavender:#ded0fa;
-  --ink:#403650;
-  --muted:#82758f;
-  --white:#fff;
+  --purple:#8054a5; --pink:#efb9dc; --blue:#b9dcf5; --lavender:#ded0fa;
+  --ink:#403650; --muted:#82758f; --white:#fff;
 }
-
 * { box-sizing:border-box; margin:0; padding:0; }
-
-body {
-  font-family:"Trebuchet MS",Arial,sans-serif;
-  color:var(--ink);
-  background:#fff8fc;
-}
-
-header {
-  position:relative;
-  background:linear-gradient(115deg,#f9d5e9,#e2d6fb,#d2eaff);
-  padding:25px max(6%,calc((100% - 1120px)/2));
-  border-radius:0 0 34px 34px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.brand-mark {
-  width:49px;
-  height:49px;
-  border-radius:17px;
-  background:linear-gradient(145deg,#fff,#f8e6fa);
-  display:grid;
-  place-items:center;
-  box-shadow:0 5px 13px #86649b30;
-}
-
+body { font-family:"Trebuchet MS",Arial,sans-serif; color:var(--ink); background:#fff8fc; }
+header { position:relative; background:linear-gradient(115deg,#f9d5e9,#e2d6fb,#d2eaff); padding:25px max(6%,calc((100% - 1120px)/2)); border-radius:0 0 34px 34px; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-mark { width:49px; height:49px; border-radius:17px; background:linear-gradient(145deg,#fff,#f8e6fa); display:grid; place-items:center; box-shadow:0 5px 13px #86649b30; }
 .brand-mark svg { width:32px;height:32px; }
-
-.brand-name {
-  font-size:28px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:#70478e;
-}
-
-.brand-sub {
-  font-size:13px;
-  color:#725f82;
-  margin-top:3px;
-}
-
-main {
-  max-width:1120px;
-  margin:auto;
-  padding:28px 20px 50px;
-}
-
+.brand-name { font-size:28px; font-weight:900; letter-spacing:1px; color:#70478e; }
+.brand-sub { font-size:13px; color:#725f82; margin-top:3px; }
+main { max-width:1120px; margin:auto; padding:28px 20px 50px; }
 .welcome { margin:14px 0 27px; }
-
-.welcome h1 {
-  font-size:clamp(26px,5vw,36px);
-  color:#754a92;
-  margin-bottom:9px;
-}
-
+.welcome h1 { font-size:clamp(26px,5vw,36px); color:#754a92; margin-bottom:9px; }
 .welcome p { color:var(--muted);line-height:1.6; }
-
-.hero {
-  background:linear-gradient(115deg,#f9dced,#e8ddff,#d8edff);
-  border-radius:29px;
-  padding:29px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  overflow:hidden;
-  box-shadow:0 9px 24px #a77cbd17;
-}
-
-.hero h2 {
-  font-size:25px;
-  color:#70478e;
-  margin-bottom:10px;
-}
-
+.hero { background:linear-gradient(115deg,#f9dced,#e8ddff,#d8edff); border-radius:29px; padding:29px; display:flex; align-items:center; justify-content:space-between; gap:20px; overflow:hidden; box-shadow:0 9px 24px #a77cbd17; }
+.hero h2 { font-size:25px; color:#70478e; margin-bottom:10px; }
 .hero p { line-height:1.7;color:#695a7a; }
-
 .hero-art { width:150px;min-width:110px; }
 .hero-art svg { width:100%;height:auto; }
-
 .section { margin-top:38px; }
-
-.section-title {
-  color:#70478e;
-  font-size:23px;
-  margin-bottom:18px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
-  gap:18px;
-}
-
-.card {
-  background:white;
-  border:1px solid #f0e5f3;
-  border-radius:24px;
-  padding:21px;
-  min-height:205px;
-  box-shadow:0 7px 22px #86649b12;
-  transition:transform .2s,box-shadow .2s;
-}
-
-.card:hover {
-  transform:translateY(-5px);
-  box-shadow:0 12px 25px #86649b20;
-}
-
-.icon-box {
-  width:72px;
-  height:72px;
-  border-radius:23px;
-  display:grid;
-  place-items:center;
-  margin-bottom:17px;
-}
-
+.section-title { color:#70478e; font-size:23px; margin-bottom:18px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:18px; }
+.card { background:white; border:1px solid #f0e5f3; border-radius:24px; padding:21px; min-height:205px; box-shadow:0 7px 22px #86649b12; transition:transform .2s,box-shadow .2s; }
+.card:hover { transform:translateY(-5px); box-shadow:0 12px 25px #86649b20; }
+.icon-box { width:72px; height:72px; border-radius:23px; display:grid; place-items:center; margin-bottom:17px; }
 .icon-box svg { width:58px;height:58px; }
-
 .pink { background:linear-gradient(145deg,#ffe5f2,#f8cce4); }
 .purple { background:linear-gradient(145deg,#eee5ff,#d9c9fa); }
 .blue { background:linear-gradient(145deg,#e1f3ff,#c5e5fa); }
 .peach { background:linear-gradient(145deg,#fff0e4,#ffdfce); }
 .mint { background:linear-gradient(145deg,#e3f7ef,#c9eadc); }
 .yellow { background:linear-gradient(145deg,#fff7d9,#fce9a8); }
-
 .card h3 { color:#70478e;font-size:17px;margin-bottom:8px; }
 .card p { color:var(--muted);font-size:13px;line-height:1.55; }
-
-.status {
-  display:inline-block;
-  margin-top:14px;
-  padding:6px 11px;
-  border-radius:20px;
-  background:#f4eafa;
-  color:#855a9a;
-  font-size:11px;
-  font-weight:bold;
-}
-
-footer {
-  text-align:center;
-  color:#9688a0;
-  padding:25px 15px 35px;
-  font-size:12px;
-}
+.status { display:inline-block; margin-top:14px; padding:6px 11px; border-radius:20px; background:#f4eafa; color:#855a9a; font-size:11px; font-weight:bold; }
+footer { text-align:center; color:#9688a0; padding:25px 15px 35px; font-size:12px; }
 
 /* ACCESSO SFP HUB */
-
-#authGate {
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:22px;
-  background:linear-gradient(145deg,#f9d8eb 0%,#e8dcff 48%,#d8efff 100%);
-}
-
+#authGate { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:22px; background:linear-gradient(145deg,#f9d8eb 0%,#e8dcff 48%,#d8efff 100%); }
 #authGate[hidden] { display:none !important; }
-
-.auth-card {
-  width:min(100%,430px);
-  background:rgba(255,255,255,.94);
-  border:1px solid #fff;
-  border-radius:30px;
-  padding:30px 26px;
-  box-shadow:0 18px 55px #76558b25;
-  text-align:center;
-}
-
-.auth-logo {
-  width:76px;
-  height:76px;
-  margin:0 auto 13px;
-  border-radius:25px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(145deg,#f8d9ec,#d9ccfa);
-  box-shadow:0 7px 18px #8c6ba52b;
-}
-
+.auth-card { width:min(100%,430px); background:rgba(255,255,255,.94); border:1px solid #fff; border-radius:30px; padding:30px 26px; box-shadow:0 18px 55px #76558b25; text-align:center; }
+.auth-logo { width:76px; height:76px; margin:0 auto 13px; border-radius:25px; display:grid; place-items:center; background:linear-gradient(145deg,#f8d9ec,#d9ccfa); box-shadow:0 7px 18px #8c6ba52b; }
 .auth-logo svg { width:53px;height:53px; }
-
-.auth-card h1 {
-  font-size:27px;
-  color:#70478e;
-  margin-bottom:7px;
-}
-
-.auth-subtitle {
-  color:#82758f;
-  font-size:14px;
-  line-height:1.5;
-  margin-bottom:22px;
-}
-
+.auth-card h1 { font-size:27px; color:#70478e; margin-bottom:7px; }
+.auth-subtitle { color:#82758f; font-size:14px; line-height:1.5; margin-bottom:22px; }
 .auth-field { text-align:left;margin:13px 0; }
-
-.auth-field label {
-  display:block;
-  color:#70478e;
-  font-weight:bold;
-  font-size:13px;
-  margin:0 0 7px 4px;
-}
-
-.auth-field input {
-  width:100%;
-  padding:15px 16px;
-  border:1.5px solid #eadcf0;
-  border-radius:16px;
-  outline:none;
-  background:#fffaff;
-  color:#403650;
-  font-size:16px;
-}
-
-.auth-field input:focus {
-  border-color:#a982ca;
-  box-shadow:0 0 0 3px #d9c9fa66;
-}
-
-.auth-primary {
-  width:100%;
-  border:0;
-  border-radius:17px;
-  padding:15px;
-  margin-top:12px;
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-  background:linear-gradient(100deg,#e77fba,#9b75d1);
-  box-shadow:0 7px 17px #bb82c544;
-}
-
+.auth-field label { display:block; color:#70478e; font-weight:bold; font-size:13px; margin:0 0 7px 4px; }
+.auth-field input { width:100%; padding:15px 16px; border:1.5px solid #eadcf0; border-radius:16px; outline:none; background:#fffaff; color:#403650; font-size:16px; }
+.auth-field input:focus { border-color:#a982ca; box-shadow:0 0 0 3px #d9c9fa66; }
+.auth-primary { width:100%; border:0; border-radius:17px; padding:15px; margin-top:12px; color:white; font-size:16px; font-weight:bold; cursor:pointer; background:linear-gradient(100deg,#e77fba,#9b75d1); box-shadow:0 7px 17px #bb82c544; }
 .auth-primary:disabled { opacity:.6;cursor:wait; }
-
-.auth-error {
-  min-height:20px;
-  margin-top:12px;
-  color:#c34475;
-  font-size:13px;
-  line-height:1.4;
-}
-
-.auth-note {
-  font-size:11px;
-  color:#9688a0;
-  margin-top:15px;
-  line-height:1.5;
-}
-
-/* PULSANTE ESCI IN ALTO A DESTRA */
-
-#logoutButton {
-  position:absolute;
-  top:25px;
-  right:max(6%,calc((100% - 1120px)/2));
-  border:0;
-  border-radius:14px;
-  padding:10px 17px;
-  color:#70478e;
-  background:#ffffffc9;
-  font-weight:bold;
-  font-size:14px;
-  cursor:pointer;
-  box-shadow:0 4px 12px #86649b18;
-  transition:background .2s,transform .2s;
-}
-
-#logoutButton:hover {
-  background:white;
-  transform:translateY(-2px);
-}
-
-/* CUORICINO ALLINEATO AL TITOLO */
-
-.auth-top {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  margin-bottom:14px;
-}
-
-.auth-top h1 {
-  line-height:1.2;
-  margin-bottom:0;
-}
-
-.auth-top span {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:24px;
-  line-height:1;
-  transform:translateY(-2px);
-}
-
+.auth-error { min-height:20px; margin-top:12px; color:#c34475; font-size:13px; line-height:1.4; }
+.auth-note { font-size:11px; color:#9688a0; margin-top:15px; line-height:1.5; }
+#logoutButton { position:absolute; top:25px; right:max(6%,calc((100% - 1120px)/2)); border:0; border-radius:14px; padding:10px 17px; color:#70478e; background:#ffffffc9; font-weight:bold; font-size:14px; cursor:pointer; box-shadow:0 4px 12px #86649b18; transition:background .2s,transform .2s; }
+#logoutButton:hover { background:white; transform:translateY(-2px); }
+.auth-top { display:flex; justify-content:center; align-items:center; gap:8px; margin-bottom:14px; }
+.auth-top h1 { line-height:1.2; margin-bottom:0; }
+.auth-top span { display:flex; align-items:center; justify-content:center; font-size:24px; line-height:1; transform:translateY(-2px); }
 @media(max-width:600px) {
-  header { padding:21px; }
-  main { padding:22px 16px 40px; }
-  .hero { padding:21px; }
-  .hero-art { width:105px; }
-  .hero h2 { font-size:21px; }
-
-  .grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-  }
-
-  .card { padding:16px;min-height:190px; }
-  .icon-box { width:62px;height:62px; }
-  .icon-box svg { width:51px;height:51px; }
-
-  .auth-card { padding:27px 21px; }
-
+  header { padding:21px; } main { padding:22px 16px 40px; }
+  .hero { padding:21px; } .hero-art { width:105px; } .hero h2 { font-size:21px; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .card { padding:16px;min-height:190px; } .icon-box { width:62px;height:62px; }
+  .icon-box svg { width:51px;height:51px; } .auth-card { padding:27px 21px; }
   .brand { flex-wrap:wrap; }
-
-  #logoutButton {
-    top:20px;
-    right:16px;
-    padding:9px 12px;
-  }
+  #logoutButton { top:20px; right:16px; padding:9px 12px; }
 }
 </style>
 </head>
-
 <body>
 
 <div id="authGate">
   <section class="auth-card" aria-live="polite">
-
     <div class="auth-logo">
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path d="M8 12Q17 8 24 15Q31 8 40 12V36Q31 32 24 39Q17 32 8 36Z" fill="#c8b3f0" stroke="#8054a5" stroke-width="2"/>
@@ -369,61 +91,28 @@ footer {
         <path d="M34 5L36 9L40 10L36 12L34 16L32 12L28 10L32 9Z" fill="#efb9dc"/>
       </svg>
     </div>
-
-    <div class="auth-top">
-      <h1>SFP HUB</h1>
-      <span aria-hidden="true">💗</span>
-    </div>
-
-    <p class="auth-subtitle" id="authSubtitle">
-      Il tuo spazio universitario privato.<br>Accedi per continuare.
-    </p>
+    <div class="auth-top"><h1>SFP HUB</h1><span aria-hidden="true">💗</span></div>
+    <p class="auth-subtitle" id="authSubtitle">Il vostro spazio universitario condiviso.<br>Accedi con il tuo nome utente e PIN personale.</p>
 
     <form id="loginForm">
       <div class="auth-field">
         <label for="username">Nome utente</label>
-        <input id="username" name="username" autocomplete="username" placeholder="nome.cognome" required>
+        <input id="username" name="username" type="text" autocomplete="username" placeholder="Inserisci il tuo nome utente" maxlength="30" required>
       </div>
-
       <div class="auth-field">
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="La tua password" required>
+        <label for="pinInput">PIN personale di 8 cifre</label>
+        <input id="pinInput" name="pin" type="password" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="current-password" placeholder="Inserisci il tuo PIN" required>
       </div>
-
       <button class="auth-primary" id="loginButton" type="submit">Accedi a SFP HUB</button>
     </form>
 
-    <form id="pinForm" hidden>
-      <div class="auth-field">
-        <label for="pinInput" id="pinLabel">PIN personale di 4 cifre</label>
-        <input id="pinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" placeholder="••••" required>
-      </div>
-
-      <div class="auth-field" id="pinConfirmField" hidden>
-        <label for="pinConfirm">Conferma il PIN</label>
-        <input id="pinConfirm" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Ripeti il PIN">
-      </div>
-
-      <button class="auth-primary" type="submit" id="pinButton">Sblocca SFP HUB</button>
-
-      <button type="button" id="fullLogoutButton" style="border:0;background:none;color:#8054a5;margin-top:16px;cursor:pointer">
-        Esci e accedi con password
-      </button>
-    </form>
-
-    <p class="auth-error" id="authError"></p>
-
-    <p class="auth-note">
-      Accesso riservato agli utenti autorizzati.<br>
-      Il PIN è un blocco rapido su questo dispositivo.
-    </p>
-
+    <p class="auth-error" id="authError" role="alert"></p>
+    <p class="auth-note">Accesso riservato a Mattia, Serena e Giada.<br>La sessione rimane attiva su questo dispositivo finché non esci.</p>
   </section>
 </div>
 
 <header>
   <div class="brand">
-
     <div class="brand-mark">
       <svg viewBox="0 0 48 48" fill="none">
         <path d="M8 12Q17 8 24 15Q31 8 40 12V36Q31 32 24 39Q17 32 8 36Z" fill="#c8b3f0" stroke="#8054a5" stroke-width="2"/>
@@ -432,33 +121,22 @@ footer {
         <path d="M34 5L36 9L40 10L36 12L34 16L32 12L28 10L32 9Z" fill="#efb9dc"/>
       </svg>
     </div>
-
-    <div>
-      <div class="brand-name">SFP HUB</div>
-      <div class="brand-sub">La nostra università, a portata di mano</div>
-    </div>
-
+    <div><div class="brand-name">SFP HUB</div><div class="brand-sub">La nostra università, a portata di mano</div></div>
   </div>
-
   <button id="logoutButton" type="button" hidden>Esci</button>
 </header>
 
 <main>
-
   <section class="welcome">
-    <h1>Benvenuto su SFP HUB!</h1>
+    <h1 id="welcomeTitle">Benvenuto su SFP HUB!</h1>
     <p>Il tuo spazio digitale dedicato a Scienze della Formazione Primaria.</p>
   </section>
 
   <section class="hero">
     <div>
       <h2>La vita universitaria, più semplice!</h2>
-      <p>
-        Lezioni, esami, comunicazioni e materiali condivisi.<br>
-        Tutto quello che ti serve in un unico posto.
-      </p>
+      <p>Lezioni, esami, comunicazioni e materiali condivisi.<br>Tutto quello che ti serve in un unico posto.</p>
     </div>
-
     <div class="hero-art">
       <svg viewBox="0 0 170 150" fill="none">
         <ellipse cx="87" cy="135" rx="66" ry="9" fill="#aa8bc3" opacity=".18"/>
@@ -469,8 +147,7 @@ footer {
         <path d="M84 70V105" stroke="#b37bb0" stroke-width="2"/>
         <path d="M59 78Q72 73 79 80M59 87Q72 82 79 89M90 80Q101 73 108 78M90 89Q101 82 108 87" stroke="white" stroke-width="2" stroke-linecap="round"/>
         <path d="M62 27L85 12L108 27L85 40Z" fill="#8054a5"/>
-        <path d="M108 27V42" stroke="#8054a5" stroke-width="2"/>
-        <circle cx="108" cy="45" r="3" fill="#efb9dc"/>
+        <path d="M108 27V42" stroke="#8054a5" stroke-width="2"/><circle cx="108" cy="45" r="3" fill="#efb9dc"/>
         <path d="M18 22L22 30L30 33L22 36L18 44L15 36L7 33L15 30Z" fill="#f3acd5"/>
         <path d="M146 69L149 75L156 78L149 81L146 88L143 81L136 78L143 75Z" fill="#9dcff0"/>
         <circle cx="130" cy="17" r="5" fill="#fff" opacity=".8"/>
@@ -480,106 +157,62 @@ footer {
 
   <section class="section">
     <h2 class="section-title">Esplora SFP HUB</h2>
-
     <div class="grid">
-
       <article class="card">
-        <div class="icon-box pink">
-          <svg viewBox="0 0 64 64" fill="none">
-            <rect x="10" y="13" width="44" height="43" rx="9" fill="#e99ac7"/>
-            <rect x="10" y="18" width="44" height="38" rx="8" fill="#fff5fb"/>
-            <path d="M10 26H54" stroke="#e99ac7" stroke-width="5"/>
-            <path d="M21 9V21M43 9V21" stroke="#9d5c9b" stroke-width="4" stroke-linecap="round"/>
-            <rect x="19" y="33" width="8" height="7" rx="2" fill="#c4a4ef"/>
-            <rect x="30" y="33" width="8" height="7" rx="2" fill="#f0afd4"/>
-            <rect x="41" y="33" width="7" height="7" rx="2" fill="#9dcff0"/>
-            <rect x="19" y="44" width="8" height="6" rx="2" fill="#9dcff0"/>
-            <rect x="30" y="44" width="8" height="6" rx="2" fill="#c4a4ef"/>
-          </svg>
-        </div>
-        <h3>Orario lezioni</h3>
-        <p>Consulta il calendario settimanale delle lezioni, degli orari e delle aule.</p>
-        <span class="status">In preparazione</span>
+        <div class="icon-box pink"><svg viewBox="0 0 64 64" fill="none">
+          <rect x="10" y="13" width="44" height="43" rx="9" fill="#e99ac7"/><rect x="10" y="18" width="44" height="38" rx="8" fill="#fff5fb"/>
+          <path d="M10 26H54" stroke="#e99ac7" stroke-width="5"/><path d="M21 9V21M43 9V21" stroke="#9d5c9b" stroke-width="4" stroke-linecap="round"/>
+          <rect x="19" y="33" width="8" height="7" rx="2" fill="#c4a4ef"/><rect x="30" y="33" width="8" height="7" rx="2" fill="#f0afd4"/><rect x="41" y="33" width="7" height="7" rx="2" fill="#9dcff0"/>
+          <rect x="19" y="44" width="8" height="6" rx="2" fill="#9dcff0"/><rect x="30" y="44" width="8" height="6" rx="2" fill="#c4a4ef"/>
+        </svg></div>
+        <h3>Orario lezioni</h3><p>Consulta il calendario settimanale delle lezioni, degli orari e delle aule.</p><span class="status">In preparazione</span>
       </article>
-
       <article class="card">
-        <div class="icon-box purple">
-          <svg viewBox="0 0 64 64" fill="none">
-            <rect x="13" y="9" width="38" height="48" rx="8" fill="#aa8cdb"/>
-            <rect x="18" y="14" width="33" height="43" rx="6" fill="#fff"/>
-            <path d="M25 25H44M25 33H44M25 41H38" stroke="#c6b3eb" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="42" cy="44" r="11" fill="#f1b6d8" stroke="#fff" stroke-width="3"/>
-            <path d="M42 37V44L47 47" stroke="#965c98" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M22 9V16M31 9V16" stroke="#8054a5" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h3>Esami e appelli</h3>
-        <p>Scopri le date degli esami e tieni sotto controllo le scadenze.</p>
-        <span class="status">In preparazione</span>
+        <div class="icon-box purple"><svg viewBox="0 0 64 64" fill="none">
+          <rect x="13" y="9" width="38" height="48" rx="8" fill="#aa8cdb"/><rect x="18" y="14" width="33" height="43" rx="6" fill="#fff"/>
+          <path d="M25 25H44M25 33H44M25 41H38" stroke="#c6b3eb" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="42" cy="44" r="11" fill="#f1b6d8" stroke="#fff" stroke-width="3"/><path d="M42 37V44L47 47" stroke="#965c98" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M22 9V16M31 9V16" stroke="#8054a5" stroke-width="3" stroke-linecap="round"/>
+        </svg></div>
+        <h3>Esami e appelli</h3><p>Scopri le date degli esami e tieni sotto controllo le scadenze.</p><span class="status">In preparazione</span>
       </article>
-
       <article class="card">
-        <div class="icon-box blue">
-          <svg viewBox="0 0 64 64" fill="none">
-            <path d="M9 15Q9 10 15 10H49Q55 10 55 16V40Q55 46 49 46H31L19 56V46H15Q9 46 9 40Z" fill="#8fc5eb"/>
-            <path d="M18 22H46M18 30H41M18 38H34" stroke="white" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="47" cy="47" r="10" fill="#efb5d8" stroke="white" stroke-width="3"/>
-            <path d="M43 47L46 50L52 43" stroke="#925a9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <h3>Bacheca condivisa</h3>
-        <p>Condividi avvisi, informazioni e comunicazioni con i colleghi.</p>
-        <span class="status">In preparazione</span>
+        <div class="icon-box blue"><svg viewBox="0 0 64 64" fill="none">
+          <path d="M9 15Q9 10 15 10H49Q55 10 55 16V40Q55 46 49 46H31L19 56V46H15Q9 46 9 40Z" fill="#8fc5eb"/>
+          <path d="M18 22H46M18 30H41M18 38H34" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="47" cy="47" r="10" fill="#efb5d8" stroke="white" stroke-width="3"/><path d="M43 47L46 50L52 43" stroke="#925a9c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
+        <h3>Bacheca condivisa</h3><p>Condividi avvisi, informazioni e comunicazioni con i colleghi.</p><span class="status">In preparazione</span>
       </article>
-
       <article class="card">
-        <div class="icon-box peach">
-          <svg viewBox="0 0 64 64" fill="none">
-            <path d="M20 43V29Q20 14 32 14Q44 14 44 29V43L50 49H14Z" fill="#f3b2d2" stroke="#bd7ba9" stroke-width="2"/>
-            <path d="M26 50Q26 57 32 57Q38 57 38 50" fill="#9d79c5"/>
-            <path d="M29 9Q32 4 35 9" stroke="#9d79c5" stroke-width="3" stroke-linecap="round"/>
-            <path d="M49 13L51 18L56 20L51 22L49 27L47 22L42 20L47 18Z" fill="#f3c95d"/>
-            <circle cx="13" cy="23" r="3" fill="#f3c95d"/>
-          </svg>
-        </div>
-        <h3>Notifiche</h3>
-        <p>Rimani aggiornato sulle novità e sulle modifiche importanti.</p>
-        <span class="status">In preparazione</span>
+        <div class="icon-box peach"><svg viewBox="0 0 64 64" fill="none">
+          <path d="M20 43V29Q20 14 32 14Q44 14 44 29V43L50 49H14Z" fill="#f3b2d2" stroke="#bd7ba9" stroke-width="2"/>
+          <path d="M26 50Q26 57 32 57Q38 57 38 50" fill="#9d79c5"/><path d="M29 9Q32 4 35 9" stroke="#9d79c5" stroke-width="3" stroke-linecap="round"/>
+          <path d="M49 13L51 18L56 20L51 22L49 27L47 22L42 20L47 18Z" fill="#f3c95d"/><circle cx="13" cy="23" r="3" fill="#f3c95d"/>
+        </svg></div>
+        <h3>Notifiche</h3><p>Rimani aggiornato sulle novità e sulle modifiche importanti.</p><span class="status">In preparazione</span>
       </article>
-
       <article class="card">
-        <div class="icon-box mint">
-          <svg viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="23" r="14" fill="#e8b3d5"/>
-            <path d="M8 57Q9 37 32 37Q55 37 56 57Z" fill="#9fcdbb"/>
-            <path d="M24 24Q32 30 40 24" stroke="#a56d9e" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="27" cy="19" r="1.8" fill="#754d7e"/>
-            <circle cx="37" cy="19" r="1.8" fill="#754d7e"/>
-            <path d="M23 10L18 4M41 10L46 4" stroke="#9b79c5" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h3>Il mio profilo</h3>
-        <p>Il tuo spazio personale all'interno della piattaforma.</p>
-        <span class="status">In preparazione</span>
+        <div class="icon-box mint"><svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="23" r="14" fill="#e8b3d5"/><path d="M8 57Q9 37 32 37Q55 37 56 57Z" fill="#9fcdbb"/>
+          <path d="M24 24Q32 30 40 24" stroke="#a56d9e" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="19" r="1.8" fill="#754d7e"/><circle cx="37" cy="19" r="1.8" fill="#754d7e"/>
+          <path d="M23 10L18 4M41 10L46 4" stroke="#9b79c5" stroke-width="3" stroke-linecap="round"/>
+        </svg></div>
+        <h3>Il mio profilo</h3><p>Il tuo spazio personale all'interno della piattaforma.</p><span class="status">In preparazione</span>
       </article>
-
     </div>
   </section>
-
 </main>
 
-<footer>
-  SFP HUB · La nostra università, a portata di mano
-</footer>
+<footer>SFP HUB · La nostra università, a portata di mano</footer>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
 import {
   getAuth,
   setPersistence,
   browserLocalPersistence,
-  signInWithEmailAndPassword,
+  signInWithCustomToken,
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -593,235 +226,126 @@ const firebaseConfig = {
   appId: "1:1014630959289:web:7ef7bf297f135568f23368"
 };
 
+const WORKER_URL = "https://sfphub-auth.murbano2305.workers.dev/";
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 const gate = document.getElementById("authGate");
 const loginForm = document.getElementById("loginForm");
-const pinForm = document.getElementById("pinForm");
-const authSubtitle = document.getElementById("authSubtitle");
-const authError = document.getElementById("authError");
-const loginButton = document.getElementById("loginButton");
-const pinButton = document.getElementById("pinButton");
+const usernameInput = document.getElementById("username");
 const pinInput = document.getElementById("pinInput");
-const pinConfirm = document.getElementById("pinConfirm");
-const pinConfirmField = document.getElementById("pinConfirmField");
-const pinLabel = document.getElementById("pinLabel");
+const loginButton = document.getElementById("loginButton");
+const authError = document.getElementById("authError");
+const authSubtitle = document.getElementById("authSubtitle");
 const logoutButton = document.getElementById("logoutButton");
-const fullLogoutButton = document.getElementById("fullLogoutButton");
+const welcomeTitle = document.getElementById("welcomeTitle");
 
-const allowedUsers = {
-  "mattia.urbano":"mattia.urbano@sfp-hub.firebaseapp.com",
-  "serena.continelli":"serena.continelli@sfp-hub.firebaseapp.com",
-  "giada.deluca":"giada.deluca@sfp-hub.firebaseapp.com"
+const USERS = {
+  mattia: { uid: "4dc1fgWMZDRcuzE3dWU1YIxg6Qa2", name: "Mattia" },
+  serena: { uid: "JYqBWsZuONSpip1u7O6egWDXPBH3", name: "Serena" },
+  giada: { uid: "6VEZMuVidbMoLUb5rvTvqVEcjg93", name: "Giada" }
 };
-
-let currentUser = null;
-let pinMode = "unlock";
 
 function showError(message) {
   authError.textContent = message || "";
 }
 
-function showLogin() {
-  loginForm.hidden = false;
-  pinForm.hidden = true;
-  authSubtitle.innerHTML = "Il tuo spazio universitario privato.<br>Accedi per continuare.";
-  showError("");
+function setLoading(loading) {
+  loginButton.disabled = loading;
+  loginButton.textContent = loading ? "Accesso in corso..." : "Accedi a SFP HUB";
 }
 
-function showPinSetup() {
-  loginForm.hidden = true;
-  pinForm.hidden = false;
-  pinMode = "setup";
-  pinConfirmField.hidden = false;
-  pinLabel.textContent = "Crea un PIN personale di 4 cifre";
-  pinButton.textContent = "Salva il PIN";
-  fullLogoutButton.hidden = false;
-  authSubtitle.textContent = "Primo accesso completato! Crea un PIN per gli accessi rapidi su questo dispositivo.";
-  pinInput.value = "";
-  pinConfirm.value = "";
-  showError("");
-}
-
-function showPinUnlock() {
-  loginForm.hidden = true;
-  pinForm.hidden = false;
-  pinMode = "unlock";
-  pinConfirmField.hidden = true;
-  pinLabel.textContent = "Inserisci il tuo PIN di 4 cifre";
-  pinButton.textContent = "Sblocca SFP HUB";
-  fullLogoutButton.hidden = false;
-  authSubtitle.textContent = "Bentornato su SFP HUB! Inserisci il PIN per continuare.";
-  pinInput.value = "";
-  showError("");
-}
-
-function unlockApp() {
-  gate.hidden = true;
-  logoutButton.hidden = false;
-  showError("");
-}
-
-function pinStorageKey(uid) {
-  return "sfphub_pin_v1_" + uid;
-}
-
-function toBase64(bytes) {
-  return btoa(String.fromCharCode(...new Uint8Array(bytes)));
-}
-
-function fromBase64(value) {
-  return Uint8Array.from(atob(value), c => c.charCodeAt(0));
-}
-
-async function hashPin(pin, salt) {
-  const encoder = new TextEncoder();
-
-  const keyMaterial = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(pin),
-    "PBKDF2",
-    false,
-    ["deriveBits"]
-  );
-
-  const bits = await crypto.subtle.deriveBits({
-    name:"PBKDF2",
-    salt,
-    iterations:180000,
-    hash:"SHA-256"
-  },keyMaterial,256);
-
-  return toBase64(bits);
-}
-
-async function savePin(uid,pin) {
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const hash = await hashPin(pin,salt);
-
-  localStorage.setItem(pinStorageKey(uid),JSON.stringify({
-    salt:toBase64(salt),
-    hash
-  }));
-}
-
-async function checkPin(uid,pin) {
-  const stored = localStorage.getItem(pinStorageKey(uid));
-
-  if (!stored) return false;
-
-  const data = JSON.parse(stored);
-  const hash = await hashPin(pin,fromBase64(data.salt));
-
-  return hash === data.hash;
-}
-
-loginForm.addEventListener("submit",async(event)=>{
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   showError("");
 
-  const username = document.getElementById("username").value.trim().toLowerCase();
-  const password = document.getElementById("password").value;
-  const email = allowedUsers[username];
+  const username = usernameInput.value.trim().toLowerCase();
+  const pin = pinInput.value;
 
-  if (!email) {
-    showError("Nome utente non riconosciuto. Controlla di averlo scritto correttamente.");
+  if (!USERS[username]) {
+    showError("Nome utente non riconosciuto.");
+    return;
+  }
+  if (!/^[0-9]{8}$/.test(pin)) {
+    showError("Il PIN deve contenere esattamente 8 cifre.");
     return;
   }
 
-  loginButton.disabled = true;
-  loginButton.textContent = "Accesso in corso...";
-
+  setLoading(true);
   try {
-    await setPersistence(auth,browserLocalPersistence);
-    await signInWithEmailAndPassword(auth,email,password);
-  } catch(error) {
-    showError("Accesso non riuscito. Controlla nome utente e password e riprova.");
-  } finally {
-    loginButton.disabled = false;
-    loginButton.textContent = "Accedi a SFP HUB";
-  }
-});
+    await setPersistence(auth, browserLocalPersistence);
 
-pinForm.addEventListener("submit",async(event)=>{
-  event.preventDefault();
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, pin })
+    });
 
-  if (!currentUser) return;
-
-  const pin = pinInput.value.trim();
-
-  if (!/^\d{4}$/.test(pin)) {
-    showError("Il PIN deve contenere esattamente 4 cifre.");
-    return;
-  }
-
-  pinButton.disabled = true;
-
-  try {
-    if (pinMode === "setup") {
-      if (pin !== pinConfirm.value.trim()) {
-        showError("I due PIN non coincidono.");
-        return;
-      }
-
-      await savePin(currentUser.uid,pin);
-      unlockApp();
-
-    } else {
-      const valid = await checkPin(currentUser.uid,pin);
-
-      if (valid) unlockApp();
-      else showError("PIN non corretto. Riprova.");
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error("Risposta del server non valida. Riprova tra poco.");
     }
 
-  } catch(error) {
-    showError("Non è stato possibile verificare il PIN. Riprova.");
+    if (!response.ok || !data.success || !data.customToken) {
+      if (response.status === 429) throw new Error("Troppi tentativi. Riprova più tardi.");
+      if (response.status === 401) throw new Error("Nome utente o PIN non corretti.");
+      throw new Error(data.error || "Non è stato possibile effettuare l'accesso.");
+    }
 
+    if (data.uid !== USERS[username].uid) {
+      throw new Error("Verifica dell'account non riuscita.");
+    }
+
+    await signInWithCustomToken(auth, data.customToken);
+    pinInput.value = "";
+  } catch (error) {
+    console.error("Errore di accesso:", error);
+    if (error instanceof TypeError) {
+      showError("Connessione non riuscita. Controlla la connessione e riprova.");
+    } else {
+      showError(error.message || "Accesso non riuscito. Riprova.");
+    }
+    pinInput.value = "";
   } finally {
-    pinButton.disabled = false;
+    setLoading(false);
   }
 });
 
-async function logoutEverywhere() {
-  if (currentUser) {
-    localStorage.removeItem(pinStorageKey(currentUser.uid));
+logoutButton.addEventListener("click", async () => {
+  logoutButton.disabled = true;
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error("Errore durante l'uscita:", error);
+    showError("Non è stato possibile uscire. Riprova.");
+  } finally {
+    logoutButton.disabled = false;
   }
+});
 
-  await signOut(auth);
-
-  currentUser = null;
-  logoutButton.hidden = true;
-  gate.hidden = false;
-
-  showLogin();
-}
-
-logoutButton.addEventListener("click",logoutEverywhere);
-fullLogoutButton.addEventListener("click",logoutEverywhere);
-
-onAuthStateChanged(auth,(user)=>{
-  currentUser = user;
-
+onAuthStateChanged(auth, async (user) => {
   if (!user) {
     gate.hidden = false;
     logoutButton.hidden = true;
-    showLogin();
+    authSubtitle.innerHTML = "Il vostro spazio universitario condiviso.<br>Accedi con il tuo nome utente e PIN personale.";
+    welcomeTitle.textContent = "Benvenuto su SFP HUB!";
     return;
   }
 
-  gate.hidden = false;
-  logoutButton.hidden = true;
-
-  const savedPin = localStorage.getItem(pinStorageKey(user.uid));
-
-  if (savedPin) {
-    showPinUnlock();
-  } else {
-    showPinSetup();
+  const profile = Object.values(USERS).find(item => item.uid === user.uid);
+  if (!profile) {
+    await signOut(auth);
+    return;
   }
+
+  gate.hidden = true;
+  logoutButton.hidden = false;
+  welcomeTitle.textContent = `Benvenuto, ${profile.name}!`;
+  showError("");
 });
 </script>
-
 </body>
 </html>
