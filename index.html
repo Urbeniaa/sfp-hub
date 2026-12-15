@@ -186,10 +186,93 @@ footer {
   .icon-box { width:62px; height:62px; }
   .icon-box svg { width:51px; height:51px; }
 }
+
+/* ACCESSO SFP HUB */
+#authGate {
+  position:fixed; inset:0; z-index:9999; display:flex; align-items:center;
+  justify-content:center; padding:22px;
+  background:linear-gradient(145deg,#f9d8eb 0%,#e8dcff 48%,#d8efff 100%);
+}
+#authGate[hidden] { display:none !important; }
+.auth-card {
+  width:min(100%,430px); background:rgba(255,255,255,.94);
+  border:1px solid #fff; border-radius:30px; padding:30px 26px;
+  box-shadow:0 18px 55px #76558b25; text-align:center;
+}
+.auth-logo {
+  width:76px;height:76px;margin:0 auto 13px;border-radius:25px;
+  display:grid;place-items:center;background:linear-gradient(145deg,#f8d9ec,#d9ccfa);
+  box-shadow:0 7px 18px #8c6ba52b;
+}
+.auth-logo svg{width:53px;height:53px}
+.auth-card h1{font-size:27px;color:#70478e;margin-bottom:7px}
+.auth-subtitle{color:#82758f;font-size:14px;line-height:1.5;margin-bottom:22px}
+.auth-field{text-align:left;margin:13px 0}
+.auth-field label{display:block;color:#70478e;font-weight:bold;font-size:13px;margin:0 0 7px 4px}
+.auth-field input{
+  width:100%;padding:15px 16px;border:1.5px solid #eadcf0;border-radius:16px;
+  outline:none;background:#fffaff;color:#403650;font-size:16px;
+}
+.auth-field input:focus{border-color:#a982ca;box-shadow:0 0 0 3px #d9c9fa66}
+.auth-primary{
+  width:100%;border:0;border-radius:17px;padding:15px;margin-top:12px;
+  color:white;font-size:16px;font-weight:bold;cursor:pointer;
+  background:linear-gradient(100deg,#e77fba,#9b75d1);
+  box-shadow:0 7px 17px #bb82c544;
+}
+.auth-primary:disabled{opacity:.6;cursor:wait}
+.auth-error{min-height:20px;margin-top:12px;color:#c34475;font-size:13px;line-height:1.4}
+.auth-note{font-size:11px;color:#9688a0;margin-top:15px;line-height:1.5}
+#logoutButton{
+  border:0;border-radius:14px;padding:9px 13px;margin-left:auto;
+  color:#70478e;background:#ffffffa8;font-weight:bold;cursor:pointer;
+}
+.auth-top{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:14px}
+@media(max-width:600px){.auth-card{padding:27px 21px}.brand{flex-wrap:wrap}}
 </style>
 </head>
 
 <body>
+
+<div id="authGate">
+  <section class="auth-card" aria-live="polite">
+    <div class="auth-logo">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M8 12Q17 8 24 15Q31 8 40 12V36Q31 32 24 39Q17 32 8 36Z" fill="#c8b3f0" stroke="#8054a5" stroke-width="2"/>
+        <path d="M24 15V38" stroke="#8054a5" stroke-width="2"/>
+        <path d="M13 18Q18 16 21 19M13 24Q18 22 21 25M27 19Q32 16 36 18M27 25Q32 22 36 24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <path d="M34 5L36 9L40 10L36 12L34 16L32 12L28 10L32 9Z" fill="#efb9dc"/>
+      </svg>
+    </div>
+    <div class="auth-top"><h1>SFP HUB</h1><span aria-hidden="true">💗</span></div>
+    <p class="auth-subtitle" id="authSubtitle">Il tuo spazio universitario privato.<br>Accedi per continuare.</p>
+    <form id="loginForm">
+      <div class="auth-field">
+        <label for="username">Nome utente</label>
+        <input id="username" name="username" autocomplete="username" placeholder="nome.cognome" required>
+      </div>
+      <div class="auth-field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="La tua password" required>
+      </div>
+      <button class="auth-primary" id="loginButton" type="submit">Accedi a SFP HUB</button>
+    </form>
+    <form id="pinForm" hidden>
+      <div class="auth-field">
+        <label for="pinInput" id="pinLabel">PIN personale di 4 cifre</label>
+        <input id="pinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" placeholder="••••" required>
+      </div>
+      <div class="auth-field" id="pinConfirmField" hidden>
+        <label for="pinConfirm">Conferma il PIN</label>
+        <input id="pinConfirm" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Ripeti il PIN">
+      </div>
+      <button class="auth-primary" type="submit" id="pinButton">Sblocca SFP HUB</button>
+      <button type="button" id="fullLogoutButton" style="border:0;background:none;color:#8054a5;margin-top:16px;cursor:pointer">Esci e accedi con password</button>
+    </form>
+    <p class="auth-error" id="authError"></p>
+    <p class="auth-note">Accesso riservato agli utenti autorizzati.<br>Il PIN è un blocco rapido su questo dispositivo.</p>
+  </section>
+</div>
 
 <header>
   <div class="brand">
@@ -206,6 +289,7 @@ footer {
       <div class="brand-sub">La nostra università, a portata di mano</div>
     </div>
   </div>
+  <button id="logoutButton" type="button" hidden>Esci</button>
 </header>
 
 <main>
@@ -332,6 +416,225 @@ footer {
 <footer>
   SFP HUB · La nostra università, a portata di mano
 </footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth, setPersistence, browserLocalPersistence,
+  signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyACCFtRCMsm9gA4xTezMtRlDX6nIDTp56E",
+  authDomain: "sfp-hub.firebaseapp.com",
+  projectId: "sfp-hub",
+  storageBucket: "sfp-hub.firebasestorage.app",
+  messagingSenderId: "1014630959289",
+  appId: "1:1014630959289:web:7ef7bf297f135568f23368"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const gate = document.getElementById("authGate");
+const loginForm = document.getElementById("loginForm");
+const pinForm = document.getElementById("pinForm");
+const authSubtitle = document.getElementById("authSubtitle");
+const authError = document.getElementById("authError");
+const loginButton = document.getElementById("loginButton");
+const pinButton = document.getElementById("pinButton");
+const pinInput = document.getElementById("pinInput");
+const pinConfirm = document.getElementById("pinConfirm");
+const pinConfirmField = document.getElementById("pinConfirmField");
+const pinLabel = document.getElementById("pinLabel");
+const logoutButton = document.getElementById("logoutButton");
+const fullLogoutButton = document.getElementById("fullLogoutButton");
+
+const allowedUsers = {
+  "mattia.urbano": "mattia.urbano@sfp-hub.firebaseapp.com",
+  "serena.continelli": "serena.continelli@sfp-hub.firebaseapp.com",
+  "giada.deluca": "giada.deluca@sfp-hub.firebaseapp.com"
+};
+
+let currentUser = null;
+let pinMode = "unlock";
+
+function showError(message) {
+  authError.textContent = message || "";
+}
+
+function showLogin() {
+  loginForm.hidden = false;
+  pinForm.hidden = true;
+  authSubtitle.innerHTML = "Il tuo spazio universitario privato.<br>Accedi per continuare.";
+  showError("");
+}
+
+function showPinSetup() {
+  loginForm.hidden = true;
+  pinForm.hidden = false;
+  pinMode = "setup";
+  pinConfirmField.hidden = false;
+  pinLabel.textContent = "Crea un PIN personale di 4 cifre";
+  pinButton.textContent = "Salva il PIN";
+  fullLogoutButton.hidden = false;
+  authSubtitle.textContent = "Primo accesso completato! Crea un PIN per gli accessi rapidi su questo dispositivo.";
+  pinInput.value = "";
+  pinConfirm.value = "";
+  showError("");
+}
+
+function showPinUnlock() {
+  loginForm.hidden = true;
+  pinForm.hidden = false;
+  pinMode = "unlock";
+  pinConfirmField.hidden = true;
+  pinLabel.textContent = "Inserisci il tuo PIN di 4 cifre";
+  pinButton.textContent = "Sblocca SFP HUB";
+  fullLogoutButton.hidden = false;
+  authSubtitle.textContent = "Bentornato su SFP HUB! Inserisci il PIN per continuare.";
+  pinInput.value = "";
+  showError("");
+}
+
+function unlockApp() {
+  gate.hidden = true;
+  logoutButton.hidden = false;
+  showError("");
+}
+
+function pinStorageKey(uid) {
+  return "sfphub_pin_v1_" + uid;
+}
+
+function toBase64(bytes) {
+  return btoa(String.fromCharCode(...new Uint8Array(bytes)));
+}
+
+function fromBase64(value) {
+  return Uint8Array.from(atob(value), c => c.charCodeAt(0));
+}
+
+async function hashPin(pin, salt) {
+  const encoder = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey(
+    "raw", encoder.encode(pin), "PBKDF2", false, ["deriveBits"]
+  );
+  const bits = await crypto.subtle.deriveBits({
+    name: "PBKDF2", salt, iterations: 180000, hash: "SHA-256"
+  }, keyMaterial, 256);
+  return toBase64(bits);
+}
+
+async function savePin(uid, pin) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const hash = await hashPin(pin, salt);
+  localStorage.setItem(pinStorageKey(uid), JSON.stringify({
+    salt: toBase64(salt), hash
+  }));
+}
+
+async function checkPin(uid, pin) {
+  const stored = localStorage.getItem(pinStorageKey(uid));
+  if (!stored) return false;
+  const data = JSON.parse(stored);
+  const hash = await hashPin(pin, fromBase64(data.salt));
+  return hash === data.hash;
+}
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  showError("");
+  const username = document.getElementById("username").value.trim().toLowerCase();
+  const password = document.getElementById("password").value;
+  const email = allowedUsers[username];
+
+  if (!email) {
+    showError("Nome utente non riconosciuto. Controlla di averlo scritto correttamente.");
+    return;
+  }
+
+  loginButton.disabled = true;
+  loginButton.textContent = "Accesso in corso...";
+
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (error) {
+    showError("Accesso non riuscito. Controlla nome utente e password e riprova.");
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = "Accedi a SFP HUB";
+  }
+});
+
+pinForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!currentUser) return;
+
+  const pin = pinInput.value.trim();
+
+  if (!/^\d{4}$/.test(pin)) {
+    showError("Il PIN deve contenere esattamente 4 cifre.");
+    return;
+  }
+
+  pinButton.disabled = true;
+
+  try {
+    if (pinMode === "setup") {
+      if (pin !== pinConfirm.value.trim()) {
+        showError("I due PIN non coincidono.");
+        return;
+      }
+
+      await savePin(currentUser.uid, pin);
+      unlockApp();
+    } else {
+      const valid = await checkPin(currentUser.uid, pin);
+      if (valid) unlockApp();
+      else showError("PIN non corretto. Riprova.");
+    }
+  } catch (error) {
+    showError("Non è stato possibile verificare il PIN. Riprova.");
+  } finally {
+    pinButton.disabled = false;
+  }
+});
+
+async function logoutEverywhere() {
+  if (currentUser) {
+    localStorage.removeItem(pinStorageKey(currentUser.uid));
+  }
+
+  await signOut(auth);
+  currentUser = null;
+  logoutButton.hidden = true;
+  gate.hidden = false;
+  showLogin();
+}
+
+logoutButton.addEventListener("click", logoutEverywhere);
+fullLogoutButton.addEventListener("click", logoutEverywhere);
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+
+  if (!user) {
+    gate.hidden = false;
+    logoutButton.hidden = true;
+    showLogin();
+    return;
+  }
+
+  gate.hidden = false;
+  logoutButton.hidden = true;
+
+  const savedPin = localStorage.getItem(pinStorageKey(user.uid));
+
+  if (savedPin) showPinUnlock();
+  else showPinSetup();
+});
+</script>
 
 </body>
 </html>
