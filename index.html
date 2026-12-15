@@ -262,9 +262,71 @@ footer {
   animation-delay:2.5s;
 }
 
+/* DECORAZIONI APPese */
+
+.hanging-decoration {
+  position:absolute;
+  top:0;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  pointer-events:none;
+  transform:translateY(-110vh);
+  animation:hangingDrop 2s cubic-bezier(.25,.8,.25,1.15) forwards;
+}
+
+.hanging-decoration.cloud-left {
+  left:13%;
+  animation-delay:.15s;
+}
+
+.hanging-decoration.sun-right {
+  right:15%;
+  animation-delay:.55s;
+}
+
+.hanging-decoration.cloud-small {
+  left:48%;
+  animation-delay:.9s;
+}
+
+.hanging-string {
+  width:2px;
+  height:clamp(65px,12vh,115px);
+  background:linear-gradient(to bottom,#ffffff,#b99bd1);
+  border-radius:5px;
+  box-shadow:0 0 5px #ffffffa8;
+}
+
+.hanging-art {
+  width:105px;
+  height:85px;
+  overflow:visible;
+  filter:drop-shadow(0 8px 7px #80609b30);
+  transform-origin:top center;
+  animation:ornamentBounce 2s ease-out forwards;
+}
+
+.sun-right .hanging-art {
+  width:88px;
+  height:88px;
+}
+
+.cloud-small .hanging-string {
+  height:65px;
+}
+
+.cloud-small .hanging-art {
+  width:72px;
+  height:58px;
+}
+
+/* RIQUADRO CENTRALE */
+
 .coming-card {
   position:relative;
-  z-index:1;
+  z-index:3;
   width:min(100%,760px);
   padding:65px 35px;
   text-align:center;
@@ -283,20 +345,22 @@ footer {
   font-weight:900;
   letter-spacing:4px;
   text-transform:uppercase;
-  margin-bottom:20px;
+  margin-bottom:25px;
 }
+
+/* TITOLO ONDULATO */
 
 .coming-title {
   display:flex;
   justify-content:center;
-  align-items:center;
+  align-items:baseline;
   flex-wrap:wrap;
-  gap:5px;
+  gap:0;
   color:#9365b3;
   font-size:clamp(43px,9vw,88px);
   font-weight:1000;
   letter-spacing:-3px;
-  line-height:1.1;
+  line-height:1.35;
   text-shadow:
     0 2px 0 #e7c9f1,
     0 4px 0 #d9b8e9,
@@ -304,15 +368,35 @@ footer {
     0 9px 0 #b18acb,
     0 13px 15px #80609b55;
   -webkit-text-stroke:1px #fff8ff;
-  animation:titleFloat 3s ease-in-out infinite;
 }
+
+.wave-word {
+  display:inline-flex;
+  white-space:nowrap;
+}
+
+.wave-letter {
+  display:inline-block;
+  animation:letterWave 1.8s ease-in-out infinite;
+  animation-delay:calc(var(--letter-index) * .085s);
+  transform-origin:center bottom;
+}
+
+.wave-space {
+  display:inline-block;
+  width:.25em;
+}
+
+/* TRE PUNTINI IN BASSO */
 
 .coming-dots {
   display:inline-flex;
   align-items:center;
+  align-self:flex-end;
   gap:5px;
-  padding-left:4px;
-  transform:translateY(8px);
+  padding-left:5px;
+  margin-bottom:.18em;
+  line-height:1;
 }
 
 .coming-dots span {
@@ -322,16 +406,16 @@ footer {
   border-radius:50%;
   background:#e9a6d0;
   box-shadow:0 3px 5px #a77cbd55;
-  animation:dotBounce 1.2s infinite ease-in-out;
+  animation:dotPulse 1.5s ease-in-out infinite;
 }
 
 .coming-dots span:nth-child(2) {
-  animation-delay:.18s;
+  animation-delay:.2s;
   background:#b99be3;
 }
 
 .coming-dots span:nth-child(3) {
-  animation-delay:.36s;
+  animation-delay:.4s;
   background:#9bcde9;
 }
 
@@ -382,24 +466,85 @@ footer {
   outline-offset:4px;
 }
 
-@keyframes dotBounce {
-  0%,60%,100% { transform:translateY(0); }
-  30% { transform:translateY(-12px); }
+/* ANIMAZIONI */
+
+@keyframes letterWave {
+  0%,100% {
+    transform:translateY(0) rotate(0);
+  }
+  25% {
+    transform:translateY(-13px) rotate(-3deg);
+  }
+  50% {
+    transform:translateY(0) rotate(0);
+  }
+  75% {
+    transform:translateY(5px) rotate(2deg);
+  }
 }
 
-@keyframes titleFloat {
-  0%,100% { transform:translateY(0) rotate(-1deg); }
-  50% { transform:translateY(-7px) rotate(1deg); }
+@keyframes dotPulse {
+  0%,100% {
+    transform:scale(.85);
+    opacity:.7;
+  }
+  50% {
+    transform:scale(1.15);
+    opacity:1;
+  }
+}
+
+@keyframes hangingDrop {
+  0% {
+    transform:translateY(-110vh);
+  }
+  65% {
+    transform:translateY(12px);
+  }
+  78% {
+    transform:translateY(-7px);
+  }
+  90% {
+    transform:translateY(4px);
+  }
+  100% {
+    transform:translateY(0);
+  }
+}
+
+@keyframes ornamentBounce {
+  0%,60%,100% {
+    transform:rotate(0) scale(1);
+  }
+  70% {
+    transform:rotate(-7deg) scale(1.04,.94);
+  }
+  82% {
+    transform:rotate(5deg) scale(.97,1.03);
+  }
+  92% {
+    transform:rotate(-2deg) scale(1.01,.99);
+  }
 }
 
 @keyframes floatDecoration {
-  0%,100% { transform:translateY(0) rotate(0); }
-  50% { transform:translateY(-18px) rotate(12deg); }
+  0%,100% {
+    transform:translateY(0) rotate(0);
+  }
+  50% {
+    transform:translateY(-18px) rotate(12deg);
+  }
 }
 
 @keyframes cardAppear {
-  from { opacity:0; transform:translateY(20px) scale(.96); }
-  to { opacity:1; transform:translateY(0) scale(1); }
+  from {
+    opacity:0;
+    transform:translateY(20px) scale(.96);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
 }
 
 /* SCHERMATA DI ACCESSO */
@@ -564,6 +709,8 @@ footer {
   transform:translateY(-2px);
 }
 
+/* RESPONSIVE */
+
 @media(max-width:600px) {
   header { padding:21px; }
   main { padding:22px 16px 40px; }
@@ -585,6 +732,7 @@ footer {
 
   .coming-title {
     letter-spacing:-2px;
+    font-size:clamp(37px,9vw,58px);
   }
 
   .coming-decoration.one {
@@ -596,14 +744,36 @@ footer {
     width:60px;
     height:60px;
   }
+
+  .hanging-decoration.cloud-left {
+    left:5%;
+  }
+
+  .hanging-decoration.sun-right {
+    right:5%;
+  }
+
+  .hanging-decoration.cloud-small {
+    left:47%;
+  }
+
+  .hanging-art {
+    width:75px;
+    height:65px;
+  }
 }
 
+/* ACCESSIBILITÀ */
+
 @media(prefers-reduced-motion:reduce) {
-  .coming-title,
+  .wave-letter,
   .coming-dots span,
   .coming-decoration,
+  .hanging-decoration,
+  .hanging-art,
   .coming-card {
     animation:none !important;
+    transform:none !important;
   }
 
   .card,
@@ -854,17 +1024,99 @@ footer {
   <div class="coming-decoration two"></div>
   <div class="coming-decoration three"></div>
 
+  <!-- NUVOLETTA GRANDE -->
+
+  <div class="hanging-decoration cloud-left" aria-hidden="true">
+    <div class="hanging-string"></div>
+    <svg class="hanging-art" viewBox="0 0 120 90" fill="none">
+      <defs>
+        <linearGradient id="cloudGradient1" x1="20" y1="15" x2="95" y2="80">
+          <stop stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#cce7fa"/>
+        </linearGradient>
+      </defs>
+      <path d="M25 67C12 67 7 57 11 46C14 37 23 33 32 35C34 18 48 9 63 13C76 16 83 27 82 39C99 33 112 44 110 57C109 67 101 73 89 73H25Z"
+        fill="url(#cloudGradient1)" stroke="#a9cce8" stroke-width="2.5"/>
+      <path d="M35 49Q39 46 43 49M72 49Q76 46 80 49"
+        stroke="#8c79a9" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M51 59Q59 66 67 59"
+        stroke="#d58dbb" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="28" cy="57" r="4" fill="#f3b5d5" opacity=".8"/>
+      <circle cx="88" cy="57" r="4" fill="#f3b5d5" opacity=".8"/>
+    </svg>
+  </div>
+
+  <!-- SOLE -->
+
+  <div class="hanging-decoration sun-right" aria-hidden="true">
+    <div class="hanging-string"></div>
+    <svg class="hanging-art" viewBox="0 0 100 100" fill="none">
+      <defs>
+        <linearGradient id="sunGradient1" x1="15" y1="10" x2="85" y2="90">
+          <stop stop-color="#fff5b5"/>
+          <stop offset="1" stop-color="#f6c875"/>
+        </linearGradient>
+      </defs>
+      <g stroke="#edbd70" stroke-width="5" stroke-linecap="round">
+        <path d="M50 4V13M50 87V96M4 50H13M87 50H96"/>
+        <path d="M17 17L24 24M76 76L83 83M83 17L76 24M24 76L17 83"/>
+      </g>
+      <circle cx="50" cy="50" r="32" fill="url(#sunGradient1)" stroke="#e9b65f" stroke-width="2.5"/>
+      <path d="M36 47Q40 43 44 47M57 47Q61 43 65 47"
+        stroke="#98715e" stroke-width="3" stroke-linecap="round"/>
+      <path d="M41 61Q50 69 59 61"
+        stroke="#c77c83" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="56" r="4" fill="#efb2ad"/>
+      <circle cx="70" cy="56" r="4" fill="#efb2ad"/>
+    </svg>
+  </div>
+
+  <!-- NUVOLETTA PICCOLA -->
+
+  <div class="hanging-decoration cloud-small" aria-hidden="true">
+    <div class="hanging-string"></div>
+    <svg class="hanging-art" viewBox="0 0 120 90" fill="none">
+      <path d="M25 67C12 67 7 57 11 46C14 37 23 33 32 35C34 18 48 9 63 13C76 16 83 27 82 39C99 33 112 44 110 57C109 67 101 73 89 73H25Z"
+        fill="#eadfff" stroke="#bca7e5" stroke-width="2.5"/>
+      <path d="M39 49Q43 46 47 49M72 49Q76 46 80 49"
+        stroke="#8c79a9" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M51 59Q59 64 67 59"
+        stroke="#d58dbb" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- CONTENUTO CENTRALE -->
+
   <div class="coming-card">
 
     <p class="coming-small">SFP HUB · ORARIO LEZIONI</p>
 
-    <h1 class="coming-title" id="comingTitle">
-      <span>COMING SOON</span>
+    <h1 class="coming-title" id="comingTitle" aria-label="Coming Soon">
+
+      <span class="wave-word" aria-hidden="true">
+        <span class="wave-letter" style="--letter-index:0">C</span>
+        <span class="wave-letter" style="--letter-index:1">O</span>
+        <span class="wave-letter" style="--letter-index:2">M</span>
+        <span class="wave-letter" style="--letter-index:3">I</span>
+        <span class="wave-letter" style="--letter-index:4">N</span>
+        <span class="wave-letter" style="--letter-index:5">G</span>
+      </span>
+
+      <span class="wave-space" aria-hidden="true"></span>
+
+      <span class="wave-word" aria-hidden="true">
+        <span class="wave-letter" style="--letter-index:6">S</span>
+        <span class="wave-letter" style="--letter-index:7">O</span>
+        <span class="wave-letter" style="--letter-index:8">O</span>
+        <span class="wave-letter" style="--letter-index:9">N</span>
+      </span>
+
       <span class="coming-dots" aria-label="in arrivo">
         <span></span>
         <span></span>
         <span></span>
       </span>
+
     </h1>
 
     <div class="coming-divider"></div>
@@ -906,7 +1158,7 @@ const firebaseConfig = {
   appId: "1:1014630959289:web:7ef7bf297f135568f23368"
 };
 
-// I tre account autorizzati
+// I TRE ACCOUNT AUTORIZZATI
 
 const USERS = {
   mattia: {
@@ -931,12 +1183,12 @@ const USERS = {
   }
 };
 
-// Inizializzazione Firebase
+// INIZIALIZZAZIONE FIREBASE
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// Elementi HTML
+// ELEMENTI HTML
 
 const gate = document.getElementById("authGate");
 const loginForm = document.getElementById("loginForm");
@@ -951,31 +1203,31 @@ const authSubtitle = document.getElementById("authSubtitle");
 const logoutButton = document.getElementById("logoutButton");
 const welcomeTitle = document.getElementById("welcomeTitle");
 
-// Elementi della schermata Coming Soon
+// ELEMENTI COMING SOON
 
 const scheduleCard = document.getElementById("scheduleCard");
 const comingSoonScreen = document.getElementById("comingSoonScreen");
 const backHomeButton = document.getElementById("backHomeButton");
 
-// Apertura della schermata Coming Soon
+// APERTURA COMING SOON
 
 function openComingSoon() {
   comingSoonScreen.hidden = false;
   document.body.style.overflow = "hidden";
 }
 
-// Ritorno alla home
+// RITORNO ALLA HOME
 
 function closeComingSoon() {
   comingSoonScreen.hidden = true;
   document.body.style.overflow = "";
 }
 
-// Clic sulla scheda Orario lezioni
+// CLIC SULLA SCHEDA ORARIO
 
 scheduleCard.addEventListener("click", openComingSoon);
 
-// Supporto tastiera per la scheda
+// SUPPORTO TASTIERA
 
 scheduleCard.addEventListener("keydown", (event) => {
   if (event.key === "Enter" || event.key === " ") {
@@ -984,11 +1236,11 @@ scheduleCard.addEventListener("keydown", (event) => {
   }
 });
 
-// Pulsante Torna alla home
+// PULSANTE TORNA ALLA HOME
 
 backHomeButton.addEventListener("click", closeComingSoon);
 
-// Tasto Escape per chiudere la schermata
+// TASTO ESCAPE
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !comingSoonScreen.hidden) {
@@ -996,13 +1248,13 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// Messaggi di errore
+// MESSAGGI DI ERRORE
 
 function showError(message) {
   authError.textContent = message || "";
 }
 
-// Stato del pulsante
+// STATO DEL PULSANTE
 
 function setLoading(loading) {
   loginButton.disabled = loading;
@@ -1012,7 +1264,7 @@ function setLoading(loading) {
     : "Accedi a SFP HUB";
 }
 
-// Messaggi di errore Firebase
+// ERRORI FIREBASE
 
 function getFriendlyError(error) {
 
@@ -1044,7 +1296,7 @@ function getFriendlyError(error) {
   }
 }
 
-// Accesso con nome utente e password Firebase
+// ACCESSO CON NOME UTENTE E PASSWORD
 
 loginForm.addEventListener("submit", async (event) => {
 
@@ -1107,7 +1359,7 @@ loginForm.addEventListener("submit", async (event) => {
 
 });
 
-// Uscita dall'account
+// USCITA DALL'ACCOUNT
 
 logoutButton.addEventListener("click", async () => {
 
@@ -1136,7 +1388,7 @@ logoutButton.addEventListener("click", async () => {
 
 });
 
-// Controllo automatico della sessione Firebase
+// CONTROLLO AUTOMATICO DELLA SESSIONE
 
 onAuthStateChanged(auth, async (user) => {
 
