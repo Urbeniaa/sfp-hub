@@ -871,7 +871,7 @@ onAuthStateChanged(auth, async (user) => {
   gate.hidden = true;
   logoutButton.hidden = false;
 
-  welcomeTitle.textContent = `Benvenuto, ${profile.name}!`;
+  welcomeTitle.textContent = profile.greeting;
 
   showError("");
 
