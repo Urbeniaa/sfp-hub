@@ -207,6 +207,201 @@ footer {
   font-size:12px;
 }
 
+/* SCHERMATA COMING SOON */
+
+#comingSoonScreen {
+  position:fixed;
+  inset:0;
+  z-index:8000;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding:25px;
+  background:
+    radial-gradient(circle at 15% 20%,#ffffffb5 0 5px,transparent 6px),
+    radial-gradient(circle at 85% 75%,#ffffffa8 0 7px,transparent 8px),
+    linear-gradient(135deg,#f9d8eb 0%,#e6d9fc 48%,#d7edff 100%);
+}
+
+#comingSoonScreen[hidden] {
+  display:none !important;
+}
+
+.coming-decoration {
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  filter:blur(1px);
+  opacity:.65;
+  animation:floatDecoration 6s ease-in-out infinite;
+}
+
+.coming-decoration.one {
+  width:130px;
+  height:130px;
+  background:linear-gradient(145deg,#fff,#f3c9e6);
+  top:9%;
+  left:8%;
+}
+
+.coming-decoration.two {
+  width:90px;
+  height:90px;
+  background:linear-gradient(145deg,#fff,#c9e7fa);
+  bottom:12%;
+  right:9%;
+  animation-delay:1.5s;
+}
+
+.coming-decoration.three {
+  width:45px;
+  height:45px;
+  background:linear-gradient(145deg,#fff,#d7c6f5);
+  top:18%;
+  right:18%;
+  animation-delay:2.5s;
+}
+
+.coming-card {
+  position:relative;
+  z-index:1;
+  width:min(100%,760px);
+  padding:65px 35px;
+  text-align:center;
+  border:2px solid #ffffffbd;
+  border-radius:38px;
+  background:linear-gradient(145deg,#ffffffd9,#fff8fce8);
+  box-shadow:
+    0 25px 65px #8866a52b,
+    inset 0 3px 8px #ffffff;
+  animation:cardAppear .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.coming-small {
+  color:#9679ad;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+.coming-title {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  color:#9365b3;
+  font-size:clamp(43px,9vw,88px);
+  font-weight:1000;
+  letter-spacing:-3px;
+  line-height:1.1;
+  text-shadow:
+    0 2px 0 #e7c9f1,
+    0 4px 0 #d9b8e9,
+    0 6px 0 #c6a0dc,
+    0 9px 0 #b18acb,
+    0 13px 15px #80609b55;
+  -webkit-text-stroke:1px #fff8ff;
+  animation:titleFloat 3s ease-in-out infinite;
+}
+
+.coming-dots {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding-left:4px;
+  transform:translateY(8px);
+}
+
+.coming-dots span {
+  display:block;
+  width:clamp(8px,1.5vw,14px);
+  height:clamp(8px,1.5vw,14px);
+  border-radius:50%;
+  background:#e9a6d0;
+  box-shadow:0 3px 5px #a77cbd55;
+  animation:dotBounce 1.2s infinite ease-in-out;
+}
+
+.coming-dots span:nth-child(2) {
+  animation-delay:.18s;
+  background:#b99be3;
+}
+
+.coming-dots span:nth-child(3) {
+  animation-delay:.36s;
+  background:#9bcde9;
+}
+
+.coming-divider {
+  width:85px;
+  height:5px;
+  margin:35px auto 25px;
+  border-radius:10px;
+  background:linear-gradient(90deg,#efb9dc,#c9b3ed,#b9dcf5);
+}
+
+.coming-message {
+  max-width:530px;
+  margin:0 auto;
+  color:#756282;
+  font-size:clamp(16px,3vw,21px);
+  line-height:1.8;
+  font-weight:600;
+}
+
+.coming-message strong {
+  color:#895da8;
+  font-weight:900;
+}
+
+.coming-button {
+  margin-top:35px;
+  padding:14px 28px;
+  border:0;
+  border-radius:18px;
+  color:white;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+  background:linear-gradient(100deg,#e99ac7,#a889d2,#91c8e9);
+  box-shadow:0 8px 18px #a77cbd45;
+  transition:transform .2s,box-shadow .2s;
+}
+
+.coming-button:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 23px #a77cbd55;
+}
+
+.coming-button:focus-visible {
+  outline:3px solid #8054a5;
+  outline-offset:4px;
+}
+
+@keyframes dotBounce {
+  0%,60%,100% { transform:translateY(0); }
+  30% { transform:translateY(-12px); }
+}
+
+@keyframes titleFloat {
+  0%,100% { transform:translateY(0) rotate(-1deg); }
+  50% { transform:translateY(-7px) rotate(1deg); }
+}
+
+@keyframes floatDecoration {
+  0%,100% { transform:translateY(0) rotate(0); }
+  50% { transform:translateY(-18px) rotate(12deg); }
+}
+
+@keyframes cardAppear {
+  from { opacity:0; transform:translateY(20px) scale(.96); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+
 /* SCHERMATA DI ACCESSO */
 
 #authGate {
@@ -382,6 +577,39 @@ footer {
   .auth-card { padding:27px 21px; }
   .brand { flex-wrap:wrap; }
   #logoutButton { top:20px; right:16px; padding:9px 12px; }
+
+  .coming-card {
+    padding:48px 20px;
+    border-radius:29px;
+  }
+
+  .coming-title {
+    letter-spacing:-2px;
+  }
+
+  .coming-decoration.one {
+    width:75px;
+    height:75px;
+  }
+
+  .coming-decoration.two {
+    width:60px;
+    height:60px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .coming-title,
+  .coming-dots span,
+  .coming-decoration,
+  .coming-card {
+    animation:none !important;
+  }
+
+  .card,
+  .coming-button {
+    transition:none;
+  }
 }
 </style>
 </head>
@@ -526,7 +754,10 @@ footer {
 
     <div class="grid">
 
-      <article class="card">
+      <article class="card" id="scheduleCard" role="button" tabindex="0"
+        aria-label="Apri la schermata Coming Soon dell'orario lezioni"
+        style="cursor:pointer">
+
         <div class="icon-box pink">
           <svg viewBox="0 0 64 64" fill="none">
             <rect x="10" y="13" width="44" height="43" rx="9" fill="#e99ac7"/>
@@ -542,7 +773,7 @@ footer {
         </div>
         <h3>Orario lezioni</h3>
         <p>Consulta il calendario settimanale delle lezioni, degli orari e delle aule.</p>
-        <span class="status">In preparazione</span>
+        <span class="status">Coming soon</span>
       </article>
 
       <article class="card">
@@ -615,6 +846,42 @@ footer {
   SFP HUB · La nostra università, a portata di mano
 </footer>
 
+<!-- SCHERMATA COMING SOON -->
+
+<section id="comingSoonScreen" hidden aria-labelledby="comingTitle">
+
+  <div class="coming-decoration one"></div>
+  <div class="coming-decoration two"></div>
+  <div class="coming-decoration three"></div>
+
+  <div class="coming-card">
+
+    <p class="coming-small">SFP HUB · ORARIO LEZIONI</p>
+
+    <h1 class="coming-title" id="comingTitle">
+      <span>COMING SOON</span>
+      <span class="coming-dots" aria-label="in arrivo">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </h1>
+
+    <div class="coming-divider"></div>
+
+    <p class="coming-message">
+      Adesso pensa a studiare per gli esami.
+      <strong>Ci vediamo a marzo!</strong>
+    </p>
+
+    <button class="coming-button" id="backHomeButton" type="button">
+      Torna alla home
+    </button>
+
+  </div>
+
+</section>
+
 <!-- AUTENTICAZIONE DIRETTA FIREBASE -->
 
 <script type="module">
@@ -684,6 +951,51 @@ const authSubtitle = document.getElementById("authSubtitle");
 const logoutButton = document.getElementById("logoutButton");
 const welcomeTitle = document.getElementById("welcomeTitle");
 
+// Elementi della schermata Coming Soon
+
+const scheduleCard = document.getElementById("scheduleCard");
+const comingSoonScreen = document.getElementById("comingSoonScreen");
+const backHomeButton = document.getElementById("backHomeButton");
+
+// Apertura della schermata Coming Soon
+
+function openComingSoon() {
+  comingSoonScreen.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+// Ritorno alla home
+
+function closeComingSoon() {
+  comingSoonScreen.hidden = true;
+  document.body.style.overflow = "";
+}
+
+// Clic sulla scheda Orario lezioni
+
+scheduleCard.addEventListener("click", openComingSoon);
+
+// Supporto tastiera per la scheda
+
+scheduleCard.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openComingSoon();
+  }
+});
+
+// Pulsante Torna alla home
+
+backHomeButton.addEventListener("click", closeComingSoon);
+
+// Tasto Escape per chiudere la schermata
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !comingSoonScreen.hidden) {
+    closeComingSoon();
+  }
+});
+
 // Messaggi di errore
 
 function showError(message) {
@@ -742,16 +1054,12 @@ loginForm.addEventListener("submit", async (event) => {
   const username = usernameInput.value.trim().toLowerCase();
   const password = passwordInput.value;
 
-  // Verifica nome utente
-
   const profile = USERS[username];
 
   if (!profile) {
     showError("Nome utente o password non corretti.");
     return;
   }
-
-  // Verifica password inserita
 
   if (!password) {
     showError("Inserisci la tua password.");
@@ -762,11 +1070,7 @@ loginForm.addEventListener("submit", async (event) => {
 
   try {
 
-    // Mantiene la sessione sul dispositivo
-
     await setPersistence(auth, browserLocalPersistence);
-
-    // Accesso diretto a Firebase Authentication
 
     const credential = await signInWithEmailAndPassword(
       auth,
@@ -774,16 +1078,12 @@ loginForm.addEventListener("submit", async (event) => {
       password
     );
 
-    // Verifica che l'account corrisponda al nome utente
-
     if (credential.user.uid !== profile.uid) {
 
       await signOut(auth);
 
       throw new Error("L'account non corrisponde al nome utente inserito.");
     }
-
-    // Svuota il campo password
 
     passwordInput.value = "";
 
@@ -818,6 +1118,8 @@ logoutButton.addEventListener("click", async () => {
 
     await signOut(auth);
 
+    closeComingSoon();
+
     usernameInput.value = "";
     passwordInput.value = "";
 
@@ -840,6 +1142,8 @@ onAuthStateChanged(auth, async (user) => {
 
   if (!user) {
 
+    closeComingSoon();
+
     gate.hidden = false;
     logoutButton.hidden = true;
 
@@ -851,13 +1155,9 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
 
-  // Individua il profilo tramite UID Firebase
-
   const profile = Object.values(USERS).find(
     item => item.uid === user.uid
   );
-
-  // Blocca eventuali account non autorizzati
 
   if (!profile) {
 
@@ -865,8 +1165,6 @@ onAuthStateChanged(auth, async (user) => {
     return;
 
   }
-
-  // Mostra il sito all'utente autorizzato
 
   gate.hidden = true;
   logoutButton.hidden = false;
